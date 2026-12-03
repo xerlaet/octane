@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-01",
+  "root_sync": "uv sync --locked --group native passed",
+  "root_pytest": {
+    "passed": 54,
+    "skipped": 1,
+    "skip_reason": "CUDA invisible inside sandbox"
+  },
+  "host_native_ppo_checks": {
+    "passed": 2,
+    "devices": [
+      "cpu",
+      "cuda"
+    ],
+    "joint_transitions_per_check": 512,
+    "verified": [
+      "native rollout",
+      "GAE",
+      "PPO parameter changes",
+      "post-update KL",
+      "save/reload logits"
+    ]
+  },
+  "locked_rlbot_pytest": {
+    "passed": 14
+  },
+  "ruff_check": "passed: src tests deployment/rlbot",
+  "ruff_format_check": "passed: 34 files",
+  "historical_simulator_smoke": {
+    "steps": 1000,
+    "passed": true
+  },
+  "selected_rlbot_no_launch_preflight": "passed",
+  "study_checkpoint_hashes_unchanged": 6,
+  "playable_checkpoint_hash_unchanged": true,
+  "root_lock_change": "Added optional cmake==3.31.6 only; prior package versions and sources unchanged",
+  "deployment_lock_change": "Root optional build-group metadata refreshed; no runtime version changes",
+  "collection_samples": 36,
+  "training_experiment_launched": false,
+  "playing_strength_or_final_schedule_evaluation": false,
+  "limitations": [
+    "Collection timings exclude PPO/GAE/storage/evaluation",
+    "No promise of bit-identical long physics trajectories across builds",
+    "Internal simulator demolition-respawn RNG not checkpointed or matched",
+    "Short timing windows and uncontrolled host/thermal activity",
+    "Root tests briefly overlapped initial 12-arena CPU samples",
+    "No development checkpoint continuation/recovery implemented"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "status": "complete",
+  "elapsed_seconds": 28137.739094891003,
+  "progress": {
+    "transitions": 1435681664,
+    "learner_transitions": 984738345,
+    "total_optimizer_steps": 394998,
+    "training_seconds": 26731.76523286742,
+    "stage": 2,
+    "recent_contacts": [
+      227.07217012726056,
+      228.18669107072822,
+      238.34762620457963,
+      232.37924865831843,
+      251.34928716904275
+    ],
+    "recent_goals": [
+      1.2809778968519758,
+      0.9020787030984443,
+      1.3924498276014499,
+      1.2384752992981973,
+      1.7566191446028512
+    ],
+    "last_snapshot_seconds": 26726.827315633414,
+    "workers": 64,
+    "sim_threads": 8,
+    "parent_transitions": 24516224,
+    "baseline_checkpoint": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/0-baseline-1",
+    "best_checkpoint": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+    "learning_rate": 5e-05,
+    "entropy_coefficient": 0.001,
+    "recovery_sequence": 230,
+    "last_snapshot_transitions": 1435402240
+  },
+  "selected_checkpoint": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+  "latest_checkpoint": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/1435681664-latest-261",
+  "final": {
+    "matches": 72,
+    "wins": 69,
+    "losses": 2,
+    "draws": 1,
+    "win_rate": 0.9583333333333334,
+    "average_goal_difference": 15.027777777777779,
+    "by_opponent": {
+      "ball_chaser_v1": {
+        "matches": 24,
+        "wins": 21,
+        "losses": 2,
+        "draws": 1,
+        "win_rate": 0.875,
+        "average_goal_difference": 2.7916666666666665
+      },
+      "current_best": {
+        "matches": 24,
+        "wins": 24,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "average_goal_difference": 6.791666666666667
+      },
+      "old_shaped_101": {
+        "matches": 24,
+        "wins": 24,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "average_goal_difference": 35.5
+      }
+    },
+    "touches_per_minute": 34.56944444444444,
+    "matches_with_contact": 72,
+    "on_target_touch_fraction": 0.28654077942948974,
+    "own_target_touch_fraction": 0.0036159100040176776,
+    "wide_touch_fraction": 0.543672157492969
+  },
+  "baseline_final": {
+    "matches": 72,
+    "wins": 52,
+    "losses": 9,
+    "draws": 11,
+    "win_rate": 0.7222222222222222,
+    "average_goal_difference": 7.791666666666667,
+    "by_opponent": {
+      "ball_chaser_v1": {
+        "matches": 24,
+        "wins": 21,
+        "losses": 1,
+        "draws": 2,
+        "win_rate": 0.875,
+        "average_goal_difference": 2.7083333333333335
+      },
+      "current_best": {
+        "matches": 24,
+        "wins": 7,
+        "losses": 8,
+        "draws": 9,
+        "win_rate": 0.2916666666666667,
+        "average_goal_difference": -0.16666666666666666
+      },
+      "old_shaped_101": {
+        "matches": 24,
+        "wins": 24,
+        "losses": 0,
+        "draws": 0,
+        "win_rate": 1.0,
+        "average_goal_difference": 20.833333333333332
+      }
+    },
+    "touches_per_minute": 15.261111111111111,
+    "matches_with_contact": 72,
+    "on_target_touch_fraction": 0.3139788860575173,
+    "own_target_touch_fraction": 0.02821259555879141,
+    "wide_touch_fraction": 0.41772843101565343
+  }
+}

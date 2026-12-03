@@ -1,0 +1,13 @@
+#:schema https://rlbot.org/schemas/agent.json
+[settings]
+agent_id = "robert-teal/octane"
+name = "Octane"
+loadout_file = "loadout.toml"
+run_command = ".venv\\Scripts\\python bot.py"
+run_command_linux = ".venv/bin/python bot.py"
+
+[details]
+description = "Octane study policy or scripted evaluation ball chaser for standard 1v1."
+developer = "Robert Teal"
+language = "Python"
+tags = ["1v1"]

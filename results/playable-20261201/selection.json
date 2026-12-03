@@ -1,0 +1,64 @@
+{
+  "checkpoint": "/home/robert/projects/octane/runs/playable-20261201/checkpoints/17067960",
+  "sha256": "7ce12acbb1e85d2771cdb3aff8b60e31a98f58618d40177d9a95a5ddfad17a8f",
+  "validation_score": [
+    0.875,
+    1.625,
+    13.25
+  ],
+  "rule": "validation win rate, goal differential, touches/minute, earliest checkpoint",
+  "config": {
+    "hidden_sizes": [
+      512,
+      512,
+      256
+    ],
+    "observation_version": "relative_v1",
+    "observation_size": 103,
+    "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655",
+    "seed": 2026,
+    "device": "cuda",
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "rollout_transitions": 32768,
+    "ppo_batch_size": 8192,
+    "microbatch_size": 2048,
+    "epochs": 3,
+    "wall_clock_minutes": 54.0,
+    "reward_components": [
+      "goal",
+      "touch",
+      "approach",
+      "face",
+      "impulse",
+      "potential",
+      "boost",
+      "aerial"
+    ],
+    "reward_weights": {
+      "goal": 10,
+      "touch_stage0": 1,
+      "touch_later": 0.25,
+      "approach_per_second_stage0": 0.75,
+      "approach_later": 0.25,
+      "face_per_second_stage0": 0.1,
+      "face_later": 0.02,
+      "directed_touch_impulse_stage0": 0.5,
+      "directed_touch_impulse_later": 2,
+      "potential_stage0": 1,
+      "potential_later": 3,
+      "boost_sqrt_gain": 0.2,
+      "aerial_contact_stage2": 0.5
+    },
+    "opponents": "episode mixture of current self-play, frozen latest checkpoint and ball_chaser_v1",
+    "imitation": "100k teacher-labeled transitions; label smoothing .08; PPO auxiliary coefficient .05 decays to zero",
+    "stage_thresholds": "stage1: >=8 learner contacts/min over 3 rollouts; stage2: >=.5 goals/min and >=8 contacts/min over 5 rollouts, >=1M transitions",
+    "target_kl": 0.04,
+    "learning_rate": "linear 2e-4 to 5e-5",
+    "entropy_coefficient": "linear .005 to .001",
+    "selection": "validation win rate, goal differential, touches/minute, earliest checkpoint",
+    "workers": 12,
+    "inference_device": "cuda"
+  },
+  "frozen_before_final": true
+}

@@ -1,0 +1,10 @@
+policy,skill,trials,airborne_contacts,airborne_success_rate,jump_trials,goals,goals_after_airborne_contact,conversion_rate,conceded,contact_trials,on_target_touch_fraction
+source,air,32,32,1.0,32,32,32,,,,
+source,ground,48,,,,48,,1.0,0,48,0.9553571428571429
+source,varied_air,32,32,1.0,32,18,18,,,,
+control,air,32,32,1.0,32,32,32,,,,
+control,ground,48,,,,48,,1.0,0,48,0.9553571428571429
+control,varied_air,32,32,1.0,32,18,18,,,,
+rehearsal,air,32,32,1.0,32,32,32,,,,
+rehearsal,ground,48,,,,48,,1.0,0,48,0.9588477366255144
+rehearsal,varied_air,32,32,1.0,32,19,19,,,,

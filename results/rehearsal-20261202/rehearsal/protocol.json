@@ -1,0 +1,1909 @@
+{
+  "config": {
+    "hidden_sizes": [
+      512,
+      512,
+      256
+    ],
+    "observation_version": "relative_v1",
+    "observation_size": 103,
+    "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655",
+    "contract": {
+      "hidden_sizes": [
+        512,
+        512,
+        256
+      ],
+      "observation_version": "relative_v1",
+      "observation_size": 103,
+      "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655"
+    },
+    "seed": 126101,
+    "collector": "native",
+    "rollout": 32768,
+    "initial_stage": 2,
+    "learning_rate_start": 5e-05,
+    "entropy_start": 0.001,
+    "learning_rate_end": 5e-05,
+    "entropy_end": 0.001,
+    "decay_seconds": 6000.0,
+    "validation_namespace": 2026123000,
+    "validation_matches": 12,
+    "validation_seconds": 180.0,
+    "final_namespace": 2026123001,
+    "final_matches": 24,
+    "final_seconds": 300.0,
+    "opponents": "40% current self-play, 15% script, 45% frozen league",
+    "teacher_enabled": false,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "reward_profile": "development_v1",
+    "start_profile": "jump_shot_varied_v1",
+    "drill_fraction": 0.1,
+    "reward_components": [
+      "goal",
+      "touch",
+      "approach",
+      "face",
+      "impulse",
+      "potential",
+      "boost",
+      "aerial"
+    ],
+    "reward_definition": "versioned development reward; see reward_profile and source snapshot",
+    "max_transitions": 251658240,
+    "evaluate_every_transitions": 50331648,
+    "snapshot_every_transitions": 25165824,
+    "league_manifest": [
+      {
+        "selection": "/home/robert/projects/octane/results/stability-soak-20261201/training/selection.json",
+        "checkpoint": "/home/robert/projects/octane/runs/stability-soak-20261201/checkpoints/33619968-validation-28",
+        "sha256": "d94b81c518e7b26dc2affdf0875bc5649d22ccddf33ee5009c878a0ed5aee491"
+      },
+      {
+        "selection": "/home/robert/projects/octane/results/shooting-20261201/control/selection.json",
+        "checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/control/checkpoints/8028160-validation-3",
+        "sha256": "db67d728721d1dd4e82026f448d4166fee2b223d095e9c3e2c347d9d06887393"
+      },
+      {
+        "selection": "/home/robert/projects/octane/results/practice-native-20261201/selection.json",
+        "checkpoint": "/home/robert/projects/octane/runs/practice-native-20261201/checkpoints/62390272-latest-24",
+        "sha256": "2e622566a714546a4f189f0f002028867215f1bc775b64c0e7a5c46b172193ab"
+      },
+      {
+        "selection": null,
+        "checkpoint": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+        "sha256": "70200f5296a351883de3cf2de3c3d2310c6f46926f00756c5f7d5e2d24462c65"
+      }
+    ],
+    "league_rolling_limit": 3,
+    "opponent_probabilities": [
+      0.4,
+      0.15,
+      0.45
+    ],
+    "strong_validation": true,
+    "jump_validation": true,
+    "regression_baseline": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+    "selection_baseline": null,
+    "selection_baseline_manifest": null,
+    "rehearsal_data": "/home/robert/projects/octane/runs/rehearsal-data-20261202/reference.npz",
+    "rehearsal_sha256": "684ad1c0e52c4be0db83fdcf069c3a22faa43e6eb8469252378361617a02fa29",
+    "rehearsal_coefficient": 0.1
+  },
+  "source_checkpoint": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+  "source_sha256": "70200f5296a351883de3cf2de3c3d2310c6f46926f00756c5f7d5e2d24462c65",
+  "mode": "initialize",
+  "source_config": {
+    "hidden_sizes": [
+      512,
+      512,
+      256
+    ],
+    "observation_version": "relative_v1",
+    "observation_size": 103,
+    "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655",
+    "contract": {
+      "hidden_sizes": [
+        512,
+        512,
+        256
+      ],
+      "observation_version": "relative_v1",
+      "observation_size": 103,
+      "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655"
+    },
+    "seed": 96101,
+    "collector": "native",
+    "rollout": 32768,
+    "initial_stage": 2,
+    "learning_rate_start": 5e-05,
+    "entropy_start": 0.001,
+    "learning_rate_end": 5e-05,
+    "entropy_end": 0.001,
+    "decay_seconds": 27000.0,
+    "validation_namespace": 2026120700,
+    "validation_matches": 12,
+    "validation_seconds": 180.0,
+    "final_namespace": 2026120701,
+    "final_matches": 24,
+    "final_seconds": 300.0,
+    "opponents": "40% current self-play, 15% script, 45% frozen league",
+    "teacher_enabled": false,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "reward_profile": "development_v1",
+    "start_profile": "jump_shot_varied_v1",
+    "drill_fraction": 0.1,
+    "reward_components": [
+      "goal",
+      "touch",
+      "approach",
+      "face",
+      "impulse",
+      "potential",
+      "boost",
+      "aerial"
+    ],
+    "reward_definition": "versioned development reward; see reward_profile and source snapshot",
+    "max_transitions": 0,
+    "evaluate_every_transitions": 0,
+    "snapshot_every_transitions": 0,
+    "league_manifest": [
+      {
+        "selection": "/home/robert/projects/octane/results/stability-soak-20261201/training/selection.json",
+        "checkpoint": "/home/robert/projects/octane/runs/stability-soak-20261201/checkpoints/33619968-validation-28",
+        "sha256": "d94b81c518e7b26dc2affdf0875bc5649d22ccddf33ee5009c878a0ed5aee491"
+      },
+      {
+        "selection": "/home/robert/projects/octane/results/shooting-20261201/control/selection.json",
+        "checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/control/checkpoints/8028160-validation-3",
+        "sha256": "db67d728721d1dd4e82026f448d4166fee2b223d095e9c3e2c347d9d06887393"
+      },
+      {
+        "selection": "/home/robert/projects/octane/results/practice-native-20261201/selection.json",
+        "checkpoint": "/home/robert/projects/octane/runs/practice-native-20261201/checkpoints/62390272-latest-24",
+        "sha256": "2e622566a714546a4f189f0f002028867215f1bc775b64c0e7a5c46b172193ab"
+      },
+      {
+        "selection": null,
+        "checkpoint": "/home/robert/projects/octane/runs/aerial-ppo-20261201/training/checkpoints/24516224-latest-14",
+        "sha256": "8877870cb062fa03340d6b807fb4c6345abb52431c6128f033cb0bade30c776f"
+      }
+    ],
+    "league_rolling_limit": 3,
+    "opponent_probabilities": [
+      0.4,
+      0.15,
+      0.45
+    ],
+    "strong_validation": true,
+    "jump_validation": true,
+    "regression_baseline": "/home/robert/projects/octane/runs/aerial-ppo-20261201/training/checkpoints/24516224-latest-14",
+    "selection_baseline": null,
+    "selection_baseline_manifest": null,
+    "workers": 64,
+    "sim_threads": 8,
+    "device": "cuda"
+  },
+  "budget": {
+    "workflow_minutes": 110.0,
+    "active_training_minutes": 100.0,
+    "minimum_final_reserve_minutes": 5.0,
+    "validation_every_active_seconds": 300,
+    "recovery_every_seconds": 120.0,
+    "max_joint_transitions": 251658240,
+    "validation_every_joint_transitions": 50331648,
+    "defer_final": true
+  },
+  "validation": [
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 0,
+      "seed": 2103156989,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 1,
+      "seed": 2103156989,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 2,
+      "seed": 91159623,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 3,
+      "seed": 91159623,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 4,
+      "seed": 2048818078,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 5,
+      "seed": 2048818078,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 6,
+      "seed": 3317046435,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 7,
+      "seed": 3317046435,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 8,
+      "seed": 1178800174,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 9,
+      "seed": 1178800174,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 10,
+      "seed": 2509219485,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 11,
+      "seed": 2509219485,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 0,
+      "seed": 1589981193,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 1,
+      "seed": 1589981193,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 2,
+      "seed": 2431345993,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 3,
+      "seed": 2431345993,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 4,
+      "seed": 3573374073,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 5,
+      "seed": 3573374073,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 6,
+      "seed": 1760597014,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 7,
+      "seed": 1760597014,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 8,
+      "seed": 571066117,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 9,
+      "seed": 571066117,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 10,
+      "seed": 376142706,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 11,
+      "seed": 376142706,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 0,
+      "seed": 2515172666,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 1,
+      "seed": 2515172666,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 2,
+      "seed": 35729150,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 3,
+      "seed": 35729150,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 4,
+      "seed": 28835868,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 5,
+      "seed": 28835868,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 6,
+      "seed": 2008258527,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 7,
+      "seed": 2008258527,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 8,
+      "seed": 643551025,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 9,
+      "seed": 643551025,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 10,
+      "seed": 2894835269,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 11,
+      "seed": 2894835269,
+      "policy_team": 1
+    }
+  ],
+  "final_schedule": [
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 0,
+      "seed": 2222047861,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 1,
+      "seed": 2222047861,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 2,
+      "seed": 3557853976,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 3,
+      "seed": 3557853976,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 4,
+      "seed": 1609727992,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 5,
+      "seed": 1609727992,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 6,
+      "seed": 2640293641,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 7,
+      "seed": 2640293641,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 8,
+      "seed": 2697743024,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 9,
+      "seed": 2697743024,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 10,
+      "seed": 1789974516,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 11,
+      "seed": 1789974516,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 12,
+      "seed": 3972834207,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 13,
+      "seed": 3972834207,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 14,
+      "seed": 3781582338,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 15,
+      "seed": 3781582338,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 16,
+      "seed": 2544517846,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 17,
+      "seed": 2544517846,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 18,
+      "seed": 4179584331,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 19,
+      "seed": 4179584331,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 20,
+      "seed": 3813783058,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 21,
+      "seed": 3813783058,
+      "policy_team": 1
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 22,
+      "seed": 1248249122,
+      "policy_team": 0
+    },
+    {
+      "opponent": "ball_chaser_v1",
+      "match": 23,
+      "seed": 1248249122,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 0,
+      "seed": 1395541455,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 1,
+      "seed": 1395541455,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 2,
+      "seed": 1014539349,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 3,
+      "seed": 1014539349,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 4,
+      "seed": 1891216757,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 5,
+      "seed": 1891216757,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 6,
+      "seed": 3528137227,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 7,
+      "seed": 3528137227,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 8,
+      "seed": 3545429815,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 9,
+      "seed": 3545429815,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 10,
+      "seed": 3997407135,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 11,
+      "seed": 3997407135,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 12,
+      "seed": 44352801,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 13,
+      "seed": 44352801,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 14,
+      "seed": 1567051955,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 15,
+      "seed": 1567051955,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 16,
+      "seed": 1271722009,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 17,
+      "seed": 1271722009,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 18,
+      "seed": 1678056096,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 19,
+      "seed": 1678056096,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 20,
+      "seed": 3011462148,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 21,
+      "seed": 3011462148,
+      "policy_team": 1
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 22,
+      "seed": 2683596477,
+      "policy_team": 0
+    },
+    {
+      "opponent": "old_shaped_101",
+      "match": 23,
+      "seed": 2683596477,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 0,
+      "seed": 559735527,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 1,
+      "seed": 559735527,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 2,
+      "seed": 769188605,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 3,
+      "seed": 769188605,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 4,
+      "seed": 1113693173,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 5,
+      "seed": 1113693173,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 6,
+      "seed": 3628221305,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 7,
+      "seed": 3628221305,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 8,
+      "seed": 1381402119,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 9,
+      "seed": 1381402119,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 10,
+      "seed": 3202987215,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 11,
+      "seed": 3202987215,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 12,
+      "seed": 2273071951,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 13,
+      "seed": 2273071951,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 14,
+      "seed": 2582891738,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 15,
+      "seed": 2582891738,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 16,
+      "seed": 1028038579,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 17,
+      "seed": 1028038579,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 18,
+      "seed": 1159579994,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 19,
+      "seed": 1159579994,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 20,
+      "seed": 3878417169,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 21,
+      "seed": 3878417169,
+      "policy_team": 1
+    },
+    {
+      "opponent": "current_best",
+      "match": 22,
+      "seed": 2727522258,
+      "policy_team": 0
+    },
+    {
+      "opponent": "current_best",
+      "match": 23,
+      "seed": 2727522258,
+      "policy_team": 1
+    }
+  ],
+  "old_checkpoint": {
+    "condition": "shaped",
+    "training_seed": 101,
+    "checkpoint": "/home/robert/projects/octane/runs/shaped-20261201T051821665490Z/checkpoints/4000448",
+    "validation_win_rate": 0.25,
+    "validation_goal_difference": -2.875,
+    "sha256": "4b9893f228f5018b0a3e4b862abe3197c789275c4ef4b834af19eb26206b1370"
+  },
+  "opponent_checkpoints": {
+    "current_best": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53"
+  },
+  "scene_schedules": {
+    "validation": {
+      "air": [
+        {
+          "profile": "jump_shot_v1",
+          "trial": 0,
+          "seed": 1906517081,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 1,
+          "seed": 1906517081,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 2,
+          "seed": 2666320647,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 3,
+          "seed": 2666320647,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 4,
+          "seed": 707058412,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 5,
+          "seed": 707058412,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 6,
+          "seed": 250673722,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 7,
+          "seed": 250673722,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 8,
+          "seed": 3162045597,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 9,
+          "seed": 3162045597,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 10,
+          "seed": 2247272586,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 11,
+          "seed": 2247272586,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 12,
+          "seed": 148406730,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 13,
+          "seed": 148406730,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 14,
+          "seed": 451169211,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 15,
+          "seed": 451169211,
+          "policy_team": 1
+        }
+      ],
+      "ground": [
+        {
+          "trial": 0,
+          "seed": 682921701,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 1,
+          "seed": 682921701,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 2,
+          "seed": 3590274085,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 3,
+          "seed": 3590274085,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 4,
+          "seed": 3643786218,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 5,
+          "seed": 3643786218,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 6,
+          "seed": 2594106854,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 7,
+          "seed": 2594106854,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 8,
+          "seed": 2325721658,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 9,
+          "seed": 2325721658,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 10,
+          "seed": 3791366974,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 11,
+          "seed": 3791366974,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 12,
+          "seed": 3938199029,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 13,
+          "seed": 3938199029,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 14,
+          "seed": 1635606943,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 15,
+          "seed": 1635606943,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 16,
+          "seed": 1967953721,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 17,
+          "seed": 1967953721,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 18,
+          "seed": 1167783345,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 19,
+          "seed": 1167783345,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 20,
+          "seed": 1623450890,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 21,
+          "seed": 1623450890,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 22,
+          "seed": 1986669724,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 23,
+          "seed": 1986669724,
+          "policy_team": 1,
+          "difficulty": 2
+        }
+      ],
+      "varied_air": [
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 0,
+          "seed": 3337932136,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 1,
+          "seed": 3337932136,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 2,
+          "seed": 190072711,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 3,
+          "seed": 190072711,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 4,
+          "seed": 1318732873,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 5,
+          "seed": 1318732873,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 6,
+          "seed": 2523385019,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 7,
+          "seed": 2523385019,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 8,
+          "seed": 2340118176,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 9,
+          "seed": 2340118176,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 10,
+          "seed": 3424658748,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 11,
+          "seed": 3424658748,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 12,
+          "seed": 2288835833,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 13,
+          "seed": 2288835833,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 14,
+          "seed": 1115071458,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 15,
+          "seed": 1115071458,
+          "policy_team": 1
+        }
+      ]
+    },
+    "final": {
+      "air": [
+        {
+          "profile": "jump_shot_v1",
+          "trial": 0,
+          "seed": 3054823906,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 1,
+          "seed": 3054823906,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 2,
+          "seed": 1821767798,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 3,
+          "seed": 1821767798,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 4,
+          "seed": 2131935957,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 5,
+          "seed": 2131935957,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 6,
+          "seed": 539074189,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 7,
+          "seed": 539074189,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 8,
+          "seed": 3181477566,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 9,
+          "seed": 3181477566,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 10,
+          "seed": 1574438222,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 11,
+          "seed": 1574438222,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 12,
+          "seed": 1286119398,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 13,
+          "seed": 1286119398,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 14,
+          "seed": 787124233,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 15,
+          "seed": 787124233,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 16,
+          "seed": 1215644726,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 17,
+          "seed": 1215644726,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 18,
+          "seed": 2996944018,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 19,
+          "seed": 2996944018,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 20,
+          "seed": 464296868,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 21,
+          "seed": 464296868,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 22,
+          "seed": 2833582396,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 23,
+          "seed": 2833582396,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 24,
+          "seed": 4155767933,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 25,
+          "seed": 4155767933,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 26,
+          "seed": 2614170629,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 27,
+          "seed": 2614170629,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 28,
+          "seed": 2588097499,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 29,
+          "seed": 2588097499,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 30,
+          "seed": 1876910947,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_v1",
+          "trial": 31,
+          "seed": 1876910947,
+          "policy_team": 1
+        }
+      ],
+      "ground": [
+        {
+          "trial": 0,
+          "seed": 3407802923,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 1,
+          "seed": 3407802923,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 2,
+          "seed": 3997176838,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 3,
+          "seed": 3997176838,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 4,
+          "seed": 3920061223,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 5,
+          "seed": 3920061223,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 6,
+          "seed": 736587715,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 7,
+          "seed": 736587715,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 8,
+          "seed": 254124173,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 9,
+          "seed": 254124173,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 10,
+          "seed": 389627652,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 11,
+          "seed": 389627652,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 12,
+          "seed": 1028529301,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 13,
+          "seed": 1028529301,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 14,
+          "seed": 940409222,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 15,
+          "seed": 940409222,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 16,
+          "seed": 2312656651,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 17,
+          "seed": 2312656651,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 18,
+          "seed": 2961898561,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 19,
+          "seed": 2961898561,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 20,
+          "seed": 700778469,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 21,
+          "seed": 700778469,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 22,
+          "seed": 2842084423,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 23,
+          "seed": 2842084423,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 24,
+          "seed": 1869848746,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 25,
+          "seed": 1869848746,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 26,
+          "seed": 568802196,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 27,
+          "seed": 568802196,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 28,
+          "seed": 3076856691,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 29,
+          "seed": 3076856691,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 30,
+          "seed": 4082624883,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 31,
+          "seed": 4082624883,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 32,
+          "seed": 341455944,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 33,
+          "seed": 341455944,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 34,
+          "seed": 1397821675,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 35,
+          "seed": 1397821675,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 36,
+          "seed": 3275540564,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 37,
+          "seed": 3275540564,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 38,
+          "seed": 234862436,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 39,
+          "seed": 234862436,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 40,
+          "seed": 313375689,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 41,
+          "seed": 313375689,
+          "policy_team": 1,
+          "difficulty": 2
+        },
+        {
+          "trial": 42,
+          "seed": 3342885426,
+          "policy_team": 0,
+          "difficulty": 0
+        },
+        {
+          "trial": 43,
+          "seed": 3342885426,
+          "policy_team": 1,
+          "difficulty": 0
+        },
+        {
+          "trial": 44,
+          "seed": 117303076,
+          "policy_team": 0,
+          "difficulty": 1
+        },
+        {
+          "trial": 45,
+          "seed": 117303076,
+          "policy_team": 1,
+          "difficulty": 1
+        },
+        {
+          "trial": 46,
+          "seed": 3394996627,
+          "policy_team": 0,
+          "difficulty": 2
+        },
+        {
+          "trial": 47,
+          "seed": 3394996627,
+          "policy_team": 1,
+          "difficulty": 2
+        }
+      ],
+      "varied_air": [
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 0,
+          "seed": 3207772257,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 1,
+          "seed": 3207772257,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 2,
+          "seed": 2956965309,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 3,
+          "seed": 2956965309,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 4,
+          "seed": 3761924290,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 5,
+          "seed": 3761924290,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 6,
+          "seed": 3350216934,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 7,
+          "seed": 3350216934,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 8,
+          "seed": 944731136,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 9,
+          "seed": 944731136,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 10,
+          "seed": 1791835395,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 11,
+          "seed": 1791835395,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 12,
+          "seed": 3605548951,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 13,
+          "seed": 3605548951,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 14,
+          "seed": 2682728559,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 15,
+          "seed": 2682728559,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 16,
+          "seed": 2264524413,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 17,
+          "seed": 2264524413,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 18,
+          "seed": 1298484296,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 19,
+          "seed": 1298484296,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 20,
+          "seed": 2659483580,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 21,
+          "seed": 2659483580,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 22,
+          "seed": 1006445818,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 23,
+          "seed": 1006445818,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 24,
+          "seed": 2488183140,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 25,
+          "seed": 2488183140,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 26,
+          "seed": 662040511,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 27,
+          "seed": 662040511,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 28,
+          "seed": 3375115924,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 29,
+          "seed": 3375115924,
+          "policy_team": 1
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 30,
+          "seed": 2858642679,
+          "policy_team": 0
+        },
+        {
+          "profile": "jump_shot_varied_v1",
+          "trial": 31,
+          "seed": 2858642679,
+          "policy_team": 1
+        }
+      ]
+    }
+  },
+  "regression_opponent_note": "current_best is also a training anchor in league mode; not an unseen-opponent test",
+  "final_accessed": false,
+  "retention_managed": true,
+  "retention": {
+    "keep_recent": 6,
+    "keep_every": 30
+  },
+  "practice_only": true,
+  "selection_rule": "complete validation win rate, varied airborne contacts, goal difference, contacts/minute; earlier tie; candidate jump/ground gates",
+  "resume_limit": "episodes restart; simulator/internal respawn RNG and in-flight rollouts not restored",
+  "imitation": "skipped; initialize trained actor/critic with fresh optimizers, or resume full optimizer state",
+  "native_build": {
+    "rocketsim_source": "2da51b1dac7b8127127613a5ff30e490bdd70dd8",
+    "binary_sha256": "beb1c0faf2ca71c142f91682814a81a71d0743e2202491e93304d606702b72db",
+    "sources": {
+      "native/CMakeLists.txt": "3c0f26e3de75417a61bd2415f569bcb8f3415c89144a94246ce405b16dc69e38",
+      "native/collector.cpp": "c714f328c29a735e6ec410e1735301b0d4aa068eab9bae9404b09767a664ee12"
+    },
+    "python": "3.11.15 (main, Apr 14 2026, 14:28:36) [Clang 22.1.3 ]",
+    "compiler": "c++"
+  }
+}

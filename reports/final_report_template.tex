@@ -1,0 +1,218 @@
+\documentclass[10pt,letterpaper]{article}
+
+%% ------------------------------------------------------------------
+%% Layout and fonts (conference-paper look; standard packages only)
+%% ------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{mathptmx}                % Times text and math
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,multirow}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[round]{natbib}           % \citep{key}, \citet{key}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.9ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex minus .2ex}{0.6ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{0.8ex}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small CS 6375 Machine Learning}
+\fancyhead[R]{\small Final Project Report}
+\fancyfoot[C]{\small\thepage}
+
+%% ------------------------------------------------------------------
+%% Title block: rules above and below the title, authors underneath
+%% ------------------------------------------------------------------
+\makeatletter
+\renewcommand{\maketitle}{\par\begingroup
+  \centering
+  \hrule height 2pt \vskip 0.12in
+  {\LARGE\bfseries \@title\par}
+  \vskip 0.1in \hrule height 0.6pt \vskip 0.15in
+  \begin{tabular}[t]{c}\@author\end{tabular}\par
+  \vskip 0.2in
+  \endgroup}
+\makeatother
+% Use \And between authors to place them side by side.
+\def\And{\end{tabular}\hspace{2.5em}\begin{tabular}[t]{c}\ignorespaces}
+
+%% ------------------------------------------------------------------
+%% Helpers
+%% ------------------------------------------------------------------
+% Gray italic instructions. Set \guidefalse to hide ALL of them before submitting.
+\newif\ifguide
+\guidetrue
+\newcommand{\guide}[1]{\ifguide{\par\small\itshape\color{gray!70!black}#1\par}\fi}
+% Red reminders to yourself; delete before submitting.
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+
+
+%% Bibliography entries live inside this file so it compiles on its own.
+%% Add your own entries here (BibTeX format) and cite them with \citep{key}.
+\begin{filecontents*}{references.bib}
+@inproceedings{kingma2015adam,
+  title     = {Adam: A Method for Stochastic Optimization},
+  author    = {Kingma, Diederik P. and Ba, Jimmy},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2015}
+}
+@article{pedregosa2011scikit,
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  author  = {Pedregosa, Fabian and others},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+\end{filecontents*}
+
+\title{\todo{Your Project Title}}
+
+\author{
+  \textbf{\todo{Student Name 1}} \\ \texttt{netid1@utdallas.edu}
+  \And
+  \textbf{\todo{Student Name 2}} \\ \texttt{netid2@utdallas.edu}
+  \And
+  \textbf{\todo{Student Name 3}} \\ \texttt{netid3@utdallas.edu}
+}
+
+\begin{document}
+
+%% ==================================================================
+%% CS 6375 FINAL PROJECT REPORT TEMPLATE  (14 pts)
+%%   * Due Dec 2, 11:59 PM on Canvas, with your code (zip or repo link).
+%%   * Main-text page limit (references and appendices do NOT count):
+%%         1 person: 4 pages     2 people: 6 pages     3 people: 8 pages
+%%     Everything from the Abstract through the Conclusion, plus the
+%%     statements below it, must fit; References and Appendix may follow.
+%%   * Gray italic text is guidance. Change \guidetrue to \guidefalse in
+%%     the helpers section above to remove all of it.
+%%   * Rubric:  Question and motivation 15% | Methodology 25% |
+%%              Evaluation 20% | Analysis 25% | Writing and figures 10% |
+%%              Code and reproducibility 5%.
+%%   * Delete sections that do not apply to your team size (for example,
+%%     Section 7.3 is for teams of three).
+%% ==================================================================
+
+\maketitle
+
+\begin{abstract}
+\guide{About 150--200 words: the question, what you did, the main result with a number, and the main takeaway or limitation.}
+\todo{Write the abstract last.}
+\end{abstract}
+
+\section{Introduction and Question}
+\guide{Motivate the problem and state your question or hypothesis in one or two sentences. Briefly preview your approach and what you found.}
+\todo{\ldots}
+
+\section{Related Work}
+\guide{Brief. Cite the papers, datasets, and code you build on (\texttt{\string\citep\{pedregosa2011scikit\}}), and say how your study differs. Using libraries is fine; presenting others' work as yours is not.}
+\todo{\ldots}
+
+\section{Data}
+\guide{Source, size, class balance, train/validation/test splits, and preprocessing. Explain what you did to avoid leakage: no information from validation or test data in training or preprocessing. Which dataset(s)? Give the source (with citation or URL), size, number of classes or target type, class balance, license if relevant, and exactly how you will obtain it. }
+\todo{\ldots}
+
+\section{Methods}
+\guide{Describe the baseline and every method compared (1 person: at least 2 including the baseline; 2 people: at least 3; 3 people: at least 4). State pretrained models if used. Give enough detail that another team could reimplement it.}
+\subsection{Baseline}
+\todo{\ldots}
+\subsection{Compared methods}
+\todo{\ldots}
+
+\section{Experimental Setup}
+\guide{Hyperparameter search protocol (each method gets comparable tuning effort), metrics and why they fit the problem, number of seeds or folds, software versions and hardware.}
+\paragraph{Metrics} \todo{\ldots}
+\paragraph{Tuning} \todo{Example sentence with citations: we use scikit-learn \citep{pedregosa2011scikit} for the baselines and train networks with Adam \citep{kingma2015adam}.}
+\paragraph{Seeds and compute} \todo{\ldots}
+
+\section{Results}
+\guide{Report mean and spread (e.g., $\pm$ std over seeds or folds), never a single run. Refer to every table and figure in the text and say what it shows.}
+
+\begin{table}[h]
+\centering
+\caption{Test performance (mean $\pm$ std over \todo{5} seeds). \todo{Replace with your results.}}
+\label{tab:main}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & Accuracy & Macro-F1 & Training time (s) \\
+\midrule
+Baseline (\todo{name})  & \todo{0.00 $\pm$ 0.00} & \todo{0.00 $\pm$ 0.00} & \todo{0} \\
+Method 2 (\todo{name})  & \todo{0.00 $\pm$ 0.00} & \todo{0.00 $\pm$ 0.00} & \todo{0} \\
+Method 3 (\todo{name})  & \todo{0.00 $\pm$ 0.00} & \todo{0.00 $\pm$ 0.00} & \todo{0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox[c][1.6in][c]{0.8\linewidth}{\centering\todo{Figure placeholder. Replace this box with, e.g.,\\ \texttt{\string\includegraphics[width=0.8\string\linewidth]\{results.pdf\}}}}}
+\caption{\todo{Describe the figure so it can be understood on its own.}}
+\label{fig:main}
+\end{figure}
+
+\section{Analysis}
+\subsection{Error Analysis}
+\guide{Look at where and why the model fails, with concrete examples (confusion matrix, misclassified inputs, failing subgroups).}
+\todo{\ldots}
+\subsection{Ablations}
+\guide{Teams of two or more: at least one ablation (change one design choice and measure the effect). Teams of three: several ablations.}
+\todo{\ldots}
+\subsection{Deeper Investigation and Extra Component (teams of three)}
+\guide{Teams of three: one additional component such as a second dataset, a robustness study, or a from-scratch implementation, plus a deeper investigation of a finding. Delete this subsection if you are a team of one or two.}
+\todo{\ldots}
+
+\section{Limitations}
+\guide{What your study does not show: dataset size or bias, limited tuning budget, number of seeds, settings you did not test.}
+\todo{\ldots}
+
+\section{Conclusion}
+\todo{\ldots}
+
+\section*{Contribution Statement}
+\guide{Required. List what each team member did. Individual grades may be adjusted based on this statement and peer feedback.}
+\begin{center}
+\small
+\begin{tabular}{@{}p{1.2in}p{4.9in}@{}}
+\toprule
+\textbf{Team member} & \textbf{Contributions} \\
+\midrule
+\todo{Name 1} & \todo{\ldots} \\
+\todo{Name 2} & \todo{\ldots} \\
+\todo{Name 3} & \todo{\ldots} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Reproducibility Statement}
+\guide{Link to your code (or say it is in the submitted zip). Your README should explain how to install dependencies, obtain the data, and reproduce the main tables and figures, including the random seeds.}
+\todo{Code: \texttt{https://github.com/\ldots} \ (or attached zip). Seeds: \ldots \ Software versions: \ldots}
+
+\section*{AI Use Disclosure}
+\guide{Follow the syllabus AI policy. Describe how AI tools were used (which tools, for what), or write ``None.'' You are responsible for understanding and explaining everything you submit.}
+\todo{\ldots}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\appendix
+\section{Appendix (optional)}
+\guide{Supporting detail only (extra tables, hyperparameter grids, additional figures). Appendices do not count toward the page limit, and graders are not required to read them.}
+\todo{\ldots}
+
+\end{document}

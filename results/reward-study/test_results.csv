@@ -1,0 +1,7 @@
+condition,training_seed,checkpoint,matches,wins,losses,draws,win_rate,average_goal_difference
+simple,101,/home/robert/projects/octane/runs/simple-20261201T051135552367Z/checkpoints/100012,100,32,48,20,0.32,-0.7
+shaped,101,/home/robert/projects/octane/runs/shaped-20261201T051821665490Z/checkpoints/4000448,100,50,45,5,0.5,0.61
+simple,102,/home/robert/projects/octane/runs/simple-20261201T052641500490Z/checkpoints/500054,100,22,68,10,0.22,-1.85
+shaped,102,/home/robert/projects/octane/runs/shaped-20261201T053341514049Z/checkpoints/4000468,100,45,42,13,0.45,-0.44
+simple,103,/home/robert/projects/octane/runs/simple-20261201T054157431189Z/checkpoints/100012,100,21,71,8,0.21,-5.49
+shaped,103,/home/robert/projects/octane/runs/shaped-20261201T054846017482Z/checkpoints/500062,100,8,81,11,0.08,-3.06

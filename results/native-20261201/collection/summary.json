@@ -1,0 +1,98 @@
+[
+  {
+    "backend": "python",
+    "workers": 12,
+    "device": "cpu",
+    "median_sps": 12287.27236001534,
+    "min_sps": 9056.633907568841,
+    "max_sps": 12868.44857843198
+  },
+  {
+    "backend": "python",
+    "workers": 12,
+    "device": "cuda",
+    "median_sps": 12889.291394502481,
+    "min_sps": 11171.830181415744,
+    "max_sps": 13503.918337304309
+  },
+  {
+    "backend": "python",
+    "workers": 32,
+    "device": "cpu",
+    "median_sps": 17183.492636627096,
+    "min_sps": 13821.750685343446,
+    "max_sps": 17554.66267228203
+  },
+  {
+    "backend": "python",
+    "workers": 32,
+    "device": "cuda",
+    "median_sps": 19142.36520333589,
+    "min_sps": 16572.70095777799,
+    "max_sps": 19285.797607927238
+  },
+  {
+    "backend": "python",
+    "workers": 64,
+    "device": "cpu",
+    "median_sps": 16183.328045971532,
+    "min_sps": 15261.998856587248,
+    "max_sps": 16987.125497431654
+  },
+  {
+    "backend": "python",
+    "workers": 64,
+    "device": "cuda",
+    "median_sps": 19558.468479561638,
+    "min_sps": 19343.59360518166,
+    "max_sps": 20631.52032008322
+  },
+  {
+    "backend": "native",
+    "workers": 12,
+    "device": "cpu",
+    "median_sps": 44416.05475249529,
+    "min_sps": 41185.88035478378,
+    "max_sps": 48544.932585974595
+  },
+  {
+    "backend": "native",
+    "workers": 12,
+    "device": "cuda",
+    "median_sps": 66495.96630870384,
+    "min_sps": 61236.72693777877,
+    "max_sps": 75855.9603807795
+  },
+  {
+    "backend": "native",
+    "workers": 32,
+    "device": "cpu",
+    "median_sps": 51822.53117749484,
+    "min_sps": 42809.64620657824,
+    "max_sps": 54382.852705869416
+  },
+  {
+    "backend": "native",
+    "workers": 32,
+    "device": "cuda",
+    "median_sps": 100352.16822480748,
+    "min_sps": 97255.65143167513,
+    "max_sps": 100620.07648754262
+  },
+  {
+    "backend": "native",
+    "workers": 64,
+    "device": "cpu",
+    "median_sps": 53599.42223545038,
+    "min_sps": 40703.70105844776,
+    "max_sps": 61525.297260007486
+  },
+  {
+    "backend": "native",
+    "workers": 64,
+    "device": "cuda",
+    "median_sps": 110247.23731610541,
+    "min_sps": 103789.2642733665,
+    "max_sps": 120411.96403053103
+  }
+]

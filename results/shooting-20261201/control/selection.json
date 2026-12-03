@@ -1,0 +1,70 @@
+{
+  "checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/control/checkpoints/8028160-validation-3",
+  "sha256": "db67d728721d1dd4e82026f448d4166fee2b223d095e9c3e2c347d9d06887393",
+  "validation_score": [
+    0.8125,
+    2.8125,
+    14.84375
+  ],
+  "rule": "complete validation win rate, goal difference, contacts/minute; earlier tie",
+  "config": {
+    "hidden_sizes": [
+      512,
+      512,
+      256
+    ],
+    "observation_version": "relative_v1",
+    "observation_size": 103,
+    "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655",
+    "contract": {
+      "hidden_sizes": [
+        512,
+        512,
+        256
+      ],
+      "observation_version": "relative_v1",
+      "observation_size": 103,
+      "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655"
+    },
+    "seed": 94101,
+    "collector": "native",
+    "rollout": 32768,
+    "initial_stage": 2,
+    "learning_rate_start": 5e-05,
+    "entropy_start": 0.001,
+    "learning_rate_end": 5e-05,
+    "entropy_end": 0.001,
+    "decay_seconds": 480.0,
+    "validation_namespace": 2026120150,
+    "validation_matches": 8,
+    "validation_seconds": 120.0,
+    "final_namespace": 2026120151,
+    "final_matches": 16,
+    "final_seconds": 180.0,
+    "opponents": "unchanged script/current self-play/single frozen snapshot mixture",
+    "teacher_enabled": false,
+    "gamma": 0.995,
+    "gae_lambda": 0.95,
+    "reward_profile": "development_v1",
+    "start_profile": "shooting_v1",
+    "reward_components": [
+      "goal",
+      "touch",
+      "approach",
+      "face",
+      "impulse",
+      "potential",
+      "boost",
+      "aerial"
+    ],
+    "reward_definition": "versioned development reward; see reward_profile and source snapshot",
+    "max_transitions": 16023552,
+    "evaluate_every_transitions": 8011776,
+    "snapshot_every_transitions": 8011776,
+    "workers": 64,
+    "sim_threads": 8,
+    "device": "cuda"
+  },
+  "frozen_before_final": true,
+  "baseline_checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/control/checkpoints/0-baseline-1"
+}

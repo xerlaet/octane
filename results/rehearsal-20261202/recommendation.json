@@ -1,0 +1,11 @@
+{
+  "preferred": "rehearsal",
+  "validation_score": [
+    0.9444444444444444,
+    16,
+    7.75,
+    47.69444444444444
+  ],
+  "frozen_before_final": true,
+  "rule": "Existing jump/ground gates, then match win rate, varied airborne contacts, GD, contact rate; baseline eligible; earlier tie. Preferred arm chosen ONLY from validation before any final is opened."
+}

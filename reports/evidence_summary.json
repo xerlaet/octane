@@ -1,0 +1,100 @@
+{
+  "controlled_study": {
+    "simple": {
+      "win_rate": {
+        "mean": 0.25,
+        "sample_sd": 0.060827625302982205,
+        "seed_values": [
+          0.32,
+          0.22,
+          0.21
+        ]
+      },
+      "average_goal_difference": {
+        "mean": -2.68,
+        "sample_sd": 2.500539941692594,
+        "seed_values": [
+          -0.7,
+          -1.85,
+          -5.49
+        ]
+      }
+    },
+    "shaped": {
+      "win_rate": {
+        "mean": 0.3433333333333333,
+        "sample_sd": 0.2294195574342635,
+        "seed_values": [
+          0.5,
+          0.45,
+          0.08
+        ]
+      },
+      "average_goal_difference": {
+        "mean": -0.9633333333333334,
+        "sample_sd": 1.8901410882083203,
+        "seed_values": [
+          0.61,
+          -0.44,
+          -3.06
+        ]
+      }
+    }
+  },
+  "verified_raw_final_matches": 600,
+  "seed_103_error_analysis": {
+    "simple": {
+      "goals_for": 3.03,
+      "goals_against": 8.52,
+      "mean_loss_margin": 8.183098591549296
+    },
+    "shaped": {
+      "goals_for": 4.1,
+      "goals_against": 7.16,
+      "mean_loss_margin": 4.0246913580246915
+    }
+  },
+  "preserved_historical_policy_hashes": [
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/simple-20261201T051135552367Z/checkpoints/100012",
+      "sha256": "5109fc78e697be18240bd5a11f34f4ff88ae5241e9e886068c05c689eba729bd"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/shaped-20261201T051821665490Z/checkpoints/4000448",
+      "sha256": "4b9893f228f5018b0a3e4b862abe3197c789275c4ef4b834af19eb26206b1370"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/simple-20261201T052641500490Z/checkpoints/500054",
+      "sha256": "e278877af015275e6b0995667afe1ecf5000871fc3ae5456ebc8c7c657985f08"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/shaped-20261201T053341514049Z/checkpoints/4000468",
+      "sha256": "5ed735e308468cec1f3c646dc1b4e898c8721f8999026468d4f2e0d1495757cb"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/simple-20261201T054157431189Z/checkpoints/100012",
+      "sha256": "d86a666f86b9e32b22aafd1e9cd4a3f43e138363a8548db0ea397a08c6ee3f6d"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/shaped-20261201T054846017482Z/checkpoints/500062",
+      "sha256": "0b519eab0cb782aab705db96cdfaf78562728ec2ddb10927924072cfbca3af90"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/playable-20261201/checkpoints/17067960",
+      "sha256": "7ce12acbb1e85d2771cdb3aff8b60e31a98f58618d40177d9a95a5ddfad17a8f"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/practice-native-20261201/checkpoints/62390272-latest-24",
+      "sha256": "2e622566a714546a4f189f0f002028867215f1bc775b64c0e7a5c46b172193ab"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/control/checkpoints/8028160-validation-3",
+      "sha256": "db67d728721d1dd4e82026f448d4166fee2b223d095e9c3e2c347d9d06887393"
+    },
+    {
+      "checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/candidate/checkpoints/16023552-latest-7",
+      "sha256": "aeeb154280fa65ed34a01762c16b5544bdc99f67909dbe9c0ef7293abc47b920"
+    }
+  ],
+  "note": "Read-only verification of consumed historical evidence; no retraining or new test outcomes"
+}

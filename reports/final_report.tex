@@ -1,0 +1,183 @@
+\documentclass[10pt,letterpaper]{article}
+
+%% ------------------------------------------------------------------
+%% Layout and fonts (conference-paper look; standard packages only)
+%% ------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{mathptmx}                % Times text and math
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,multirow}
+\graphicspath{{figures/}{reports/figures/}}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[round]{natbib}           % \citep{key}, \citet{key}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.9ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex minus .2ex}{0.6ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{0.8ex}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small CS 6375 Machine Learning}
+\fancyhead[R]{\small Final Project Report}
+\fancyfoot[C]{\small\thepage}
+
+%% ------------------------------------------------------------------
+%% Title block: rules above and below the title, authors underneath
+%% ------------------------------------------------------------------
+\makeatletter
+\renewcommand{\maketitle}{\par\begingroup
+  \centering
+  \hrule height 2pt \vskip 0.12in
+  {\LARGE\bfseries \@title\par}
+  \vskip 0.1in \hrule height 0.6pt \vskip 0.15in
+  \begin{tabular}[t]{c}\@author\end{tabular}\par
+  \vskip 0.2in
+  \endgroup}
+\makeatother
+% Use \And between authors to place them side by side.
+\def\And{\end{tabular}\hspace{2.5em}\begin{tabular}[t]{c}\ignorespaces}
+
+\title{Reward Shaping and Skill Retention in Rocket League 1v1}
+\author{\textbf{Robert Teal} \\ \texttt{rft220000@utdallas.edu}}
+\begin{document}
+\maketitle
+\begin{abstract}
+An untrained Rocket League bot rarely scores, which makes goals a difficult learning signal to start with. I tested whether rewards for approaching the ball, moving it toward the goal, and defensive positioning would help PPO learn within a short training budget. I trained a simple-reward baseline and a shaped-reward version with the same three seeds and otherwise identical settings. Each run received about four million agent transitions. After choosing checkpoints using validation matches, I tested the six policies in 600 new matches against a scripted ball chaser. Shaping increased average win rate from $25.0\%$ to $34.3\%$ and improved goal difference from $-2.68$ to $-0.96$ per match, but one seed won fewer games. I then worked on a playable bot with faster data collection and shooting and jumping practice. In a later experiment, training the bot to remember an earlier policy's actions helped it keep jumping skills that ordinary PPO updates lost. The results show some benefit from shaping, but also why I needed to check both match results and specific skills.
+\end{abstract}
+
+\section{Introduction and Question}
+Rocket League is easy to describe but hard to learn: drive into the ball and score while defending the other goal. Random actions rarely do this well, so I started with a practical question: \emph{do extra rewards for useful movement improve PPO's win rate and goal difference compared with goal and contact rewards under the same training budget?} I expected intermediate rewards to help the policy learn useful movement sooner. The risk was that it would learn to collect those rewards without winning more games. After this comparison, I worked toward a bot I could actually play against. Along the way, I looked at why more training sometimes made it stop jumping.
+
+\section{Related Work}
+PPO updates a policy from its recent experience while limiting how much it changes in each update \citep{ppo}. I also use generalized advantage estimation to estimate how much better an action was than expected \citep{gae}. Potential-based reward shaping can preserve the best policy under certain conditions \citep{shaping}, but the extra rewards in my main comparison do not have that guarantee. RocketSim handles the physics, RLGym provides the training environment, and RLGym-PPO supplies the original learner \citep{software}. I built the reward comparison, match evaluation, checkpoint selection, and analysis around these libraries. Later work added a custom PPO training loop, C++ data collection, and RLBot support for playing in Rocket League.
+
+\section{Data}
+There is no fixed dataset. The bot generates training data by playing simulated 1v1 games against itself, recording the state, action, and reward at each step. The controlled study uses seeds 101, 102, and 103 for each reward condition, with about four million agent transitions per run: roughly 24 million total. Both cars contribute samples. Each observation contains 92 numbers, and the policy chooses from 90 preset controller actions. Actions repeat for eight physics ticks at 120 Hz, with the simulator's input delay. Training episodes reset after goals or timeouts.
+
+Validation and final evaluation use different kickoff seeds, chosen ahead of time. Each checkpoint gets eight five-minute validation matches against a fixed scripted ball chaser that drives and boosts toward the ball but does not jump. After selection, each policy gets 100 new five-minute matches, giving 600 final matches. The policy plays both team colors on paired kickoff seeds. Goals reset the field while preserving score and time; ties count as draws, and no-touch resets are disabled. I did not use final match results to train the policies or choose checkpoints.
+
+\section{Methods}
+\subsection{Baseline}
+Both conditions use PPO with separate actor and critic networks, each with two hidden layers of 256 units. The actor predicts a distribution over the 90 actions; the critic predicts the state value. Both start from random weights. The baseline rewards scoring and touching the ball:
+\[
+ r_{\mathrm{simple}}=10g+0.1t,
+\]
+where $g$ is $+1$ for scoring, $-1$ for conceding, and zero otherwise; $t$ indicates ball contact.
+
+\subsection{Shaped reward}
+The comparison adds three intermediate rewards:
+\[
+ r_{\mathrm{shaped}}=r_{\mathrm{simple}}+0.001v_c+0.002v_b+0.0002d.
+\]
+Here $v_c\in[0,1]$ measures normalized positive car speed toward the ball, and $v_b\in[-1,1]$ measures signed ball velocity toward the opponent's back-net center, normalized by maximum ball speed. The defensive term is $d=\operatorname{clip}(1-\|p_c-a\|/4000,0,1)$, where $p_c$ is the car's position on the ground plane and $a$ is a point halfway between the ball and own goal, with its sideways position bounded by the field walls. It rewards staying near that point, not making saves directly. These terms apply each decision, so they can accumulate without scoring. Everything except the reward weights is matched between conditions.
+
+\section{Experimental Setup}
+\paragraph{Metrics} I measure win rate and average goals scored minus goals conceded per match. Draws are not half-wins. Training reward is useful for debugging, but its scale changes between reward definitions and cannot fairly compare playing strength. Reported spreads are sample standard deviations across the three training seeds.
+
+\paragraph{Tuning and selection} Both conditions get checkpoints near 0.1, 0.5, 2, and 4 million transitions. Selection uses validation win rate, then goal difference, then the earlier checkpoint to break ties. The untrained checkpoint is diagnostic only. I applied the same selection rule to both conditions and did not tune their hyperparameters separately. I saved the selected weights and their hashes before starting final evaluation.
+
+\paragraph{Seeds and compute} All six runs use four simulator workers, one PPO epoch per update, a 10,000-sample batch, 2,500-sample minibatches, actor and critic learning rates of $5\times10^{-5}$, and entropy coefficient 0.01. I used Python 3.11, PyTorch, RLGym 2, RocketSim, and the RLGym-PPO revision pinned in \texttt{uv.lock}, on an RTX 4070 Laptop GPU with 8 GB of memory. Training took about 40.9 minutes; the full comparison took 56.4 minutes.
+
+\section{Results}
+Table~\ref{tab:main} shows an average win-rate increase of 9.33 percentage points and a goal-difference improvement of 1.72 goals per match. The shaped policies also vary much more across seeds. Table~\ref{tab:seeds} and Figure~\ref{fig:paired} show that goal difference improves in every pair, while win rate falls for seed 103. With only three seeds, I cannot say that the average improvement is statistically significant.
+\begin{table}[ht]
+\centering\small
+\caption{Final mean $\pm$ sample SD across three training seeds, with 100 matches per seed and condition. Win-rate spreads are percentage points.}
+\label{tab:main}
+\begin{tabular}{lrr}\toprule
+Reward & Win rate (\%) & Goal difference/match\\\midrule
+Simple & $25.00\pm6.08$ & $-2.680\pm2.501$\\
+Shaped & $34.33\pm22.94$ & $-0.963\pm1.890$\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[ht]
+\centering\small
+\caption{Results for each paired training seed. W/L/D means wins/losses/draws; GD is goal difference per match.}
+\label{tab:seeds}
+\begin{tabular}{rllrr}\toprule
+Seed & Simple W/L/D & Shaped W/L/D & Simple GD & Shaped GD\\\midrule
+101 & 32/48/20 & 50/45/5 & $-0.70$ & $+0.61$\\
+102 & 22/68/10 & 45/42/13 & $-1.85$ & $-0.44$\\
+103 & 21/71/8 & 8/81/11 & $-5.49$ & $-3.06$\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[ht]
+\centering\includegraphics[width=0.78\linewidth]{paired_seeds.pdf}
+\caption{Lines connect the same training seed across reward conditions. All three improve in goal difference, but one loses win rate. These are paired final results, not learning curves.}
+\label{fig:paired}
+\end{figure}
+
+\section{Analysis}
+\subsection{Where shaping helped and failed}
+Seed 103 shows where shaping failed: shaping reduced wins from 21 to 8, even though goal difference improved from $-5.49$ to $-3.06$. The shaped policy scored more and conceded less on average, but still lost 81 matches. Losing by less did not mean winning more often. The other seeds gained 18 and 23 percentage points in win rate, so the average improvement hides a real failure case.
+
+More training also did not consistently help. Validation selected the 4M checkpoints for shaped seeds 101 and 102, but 0.5M for shaped seed 103. The simple policies were selected at 0.1M, 0.5M, and 0.1M. The policies may have become less stable, learned to chase the extra rewards, or simply looked worse on a small validation set. Eight matches are not enough to tell which explanation is right.
+
+\subsection{Building a playable bot}
+I then switched to 103 inputs that describe positions and movement relative to the car and team, larger 512--512--256 actor/critic networks, and a mix of training opponents. I also started some episodes in shooting and jumping situations. Since these changes go beyond the rewards, I report this work separately from the three-seed comparison. I also added C++ collection to reduce Python overhead. At 64 arenas, collection measured about 110,000 versus 19,600 joint transitions per second, a $5.64\times$ increase. This measures data collection only; it does not mean the whole training process was $5.64\times$ faster. Through RLBot, I observed the development bot make contact and score in Rocket League.
+
+An overnight run completed about 1.44 billion joint transitions in 7h49m. The checkpoint chosen on validation finished 69W/2L/1D in 72 new simulator matches, compared with 52W/9L/11D for the starting policy. Later checkpoints lost the ability to handle the prepared jump shots. Simply using the last checkpoint would have missed that loss.
+
+\subsection{Preserving jumping during further training}
+To address this, I compared ordinary PPO with PPO plus source-policy rehearsal: asking the bot to remember how its starting policy behaved. Both versions started from the same selected overnight checkpoint and received 251.7 million new joint transitions. Rehearsal added $0.1\,D_{\mathrm{KL}}(\pi_{\mathrm{source}}\|\pi)$ on 12,288 fixed training observations from ground, classic jump, and varied jump starts. The starting policy supplied action probabilities for these observations, which did not include evaluation states. This extra loss discouraged the bot from forgetting its earlier behavior while learning from new games.
+
+At every checkpoint I evaluated after an ordinary PPO update, the bot missed all 16 classic jumping-contact trials. With rehearsal, it made contact in all 16. A checkpoint had to keep its shooting and jumping skills to be eligible for selection. The ordinary-PPO run therefore kept its starting policy; the rehearsal run selected an update at 50.3M transitions. In 72 fresh matches against the chaser, an older neural policy, and the source, the selected rehearsal policy finished 59W/7L/6D versus the source's 58W/9L/5D. Both scored 32/32 classic jump shots and 48/48 ground shots; varied airborne goals were 19/32 versus 18/32. The match gain was small. The clearer result was keeping a skill that ordinary PPO repeatedly lost. I ran this comparison with only one paired seed, and rehearsal added extra training work, so it needs more runs before I could claim a reliable advantage.
+
+\newpage
+\section{Limitations}
+The main study has only three training seeds and one final opponent. The chaser is a limited baseline, and I did not test the three added rewards individually. Selecting on eight validation matches adds noise, and the chosen checkpoints have different amounts of training. The later experiments changed several settings and continued from earlier bots rather than starting independent runs. The starting policy was also a training opponent, so playing against it does not test a new opponent. Success on prepared jump shots does not show reliable jumping during normal play or full aerial control. I did not measure a live-game win rate. Simulator matches also omit some rules, such as keeping play going after zero seconds while the ball is airborne.
+
+\section{Conclusion}
+Shaping improved average win rate and goal difference under the matched short budget, but it did not help every seed win more games. The later bot work showed another reason to evaluate behavior directly: better match results can come with lost skills. I would next use more validation matches, additional opponents, and more training seeds to test whether these gains hold up.
+
+\section*{Contribution Statement}
+I completed this as a solo project, choosing the questions and experiment direction, interpreting the results, and checking the bot in Rocket League. I used AI assistance for implementation and writing as described below, and built on the credited open-source libraries.
+
+\section*{Reproducibility Statement}
+Project code and saved results accompany the report. \texttt{README.md} explains setup and how to reproduce the tables and figure; \texttt{uv.lock} records dependency versions. Settings, match schedules, raw scores, selected checkpoints, and hashes are saved in \path{results/reward-study/} and the development result folders. Appendix~\ref{app:evidence} lists the main paths. Large checkpoints remain separate from the source tree; fresh training can regenerate policies, though exact weights may differ.
+
+\section*{AI Use Disclosure}
+I used OpenAI Codex to assist with code, debugging, tests, documentation, and report drafting and editing. The reported numbers come from saved experiment outputs.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem[Schulman et~al.(2017)]{ppo} J. Schulman, F. Wolski, P. Dhariwal, A. Radford, and O. Klimov. Proximal Policy Optimization Algorithms. 2017. \url{https://arxiv.org/abs/1707.06347}.
+\bibitem[Schulman et~al.(2016)]{gae} J. Schulman, P. Moritz, S. Levine, M. Jordan, and P. Abbeel. High-Dimensional Continuous Control Using Generalized Advantage Estimation. ICLR, 2016. \url{https://arxiv.org/abs/1506.02438}.
+\bibitem[Ng et~al.(1999)]{shaping} A. Ng, D. Harada, and S. Russell. Policy Invariance under Reward Transformations: Theory and Application to Reward Shaping. ICML, 1999. \url{https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf}.
+\bibitem[Software projects()]{software} RocketSim: \url{https://github.com/ZealanL/RocketSim}; RLGym: \url{https://rlgym.org/}; RLGym-PPO: \url{https://github.com/AechPro/rlgym-ppo}; RLBot: \url{https://rlbot.org/}. Installed versions and Git pins: \texttt{uv.lock}; native build details: \path{docs/NATIVE_COLLECTION.md}.
+\end{thebibliography}
+
+\appendix
+\section{Main study results and reproduction}\label{app:evidence}
+The files below contain the results and reproduction tools for the simple-versus-shaped reward study with training seeds 101, 102, and 103.
+\begin{itemize}
+\item \path{results/reward-study/test_results.csv}: seed-level final scores used in Tables~\ref{tab:main} and~\ref{tab:seeds}.
+\item \path{results/reward-study/frozen_selection.json}: selected checkpoints, policy hashes, and final match schedule.
+\item \path{results/reward-study/evaluations/}: raw final matches and their schedules.
+\item \path{reports/summarize_results.py}: recalculates both tables from the saved scores.
+\item \path{reports/generate_figures.py}: regenerates Figure~\ref{fig:paired} from the same scores.
+\end{itemize}
+Run the two Python scripts from the repository root with \texttt{uv run python} to reproduce the tables and figure without retraining. To repeat training and evaluation, use new output directories:
+\begin{quote}\small\ttfamily
+uv sync --locked\\
+uv run octane-experiment --output runs/repeat-study \textbackslash\\
+\hspace*{1em}--timesteps 4000000 --seeds 101 102 103 \textbackslash\\
+\hspace*{1em}--fractions 0.025 0.125 0.5 1 --device cuda\\
+uv run octane-finalize runs/repeat-study \textbackslash\\
+\hspace*{1em}--output results/repeat-study
+\end{quote}
+\end{document}

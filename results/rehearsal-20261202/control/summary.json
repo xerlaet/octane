@@ -1,0 +1,38 @@
+{
+  "status": "selection_frozen",
+  "elapsed_seconds": 5627.933908947001,
+  "progress": {
+    "transitions": 251658240,
+    "learner_transitions": 170482336,
+    "total_optimizer_steps": 69141,
+    "training_seconds": 5340.615308812892,
+    "stage": 2,
+    "recent_contacts": [
+      61.14836546521375,
+      90.4655172413793,
+      87.56777691711851,
+      93.80234505862647,
+      93.33607568901687
+    ],
+    "recent_goals": [
+      1.8440905280804694,
+      2.3663793103448274,
+      2.168861347792409,
+      1.8006700167504188,
+      2.879473467708762
+    ],
+    "last_snapshot_seconds": 5340.615308812892,
+    "workers": 64,
+    "sim_threads": 8,
+    "parent_transitions": 285507584,
+    "baseline_checkpoint": "/home/robert/projects/octane/runs/rehearsal-20261202/control/checkpoints/0-baseline-1",
+    "best_checkpoint": "/home/robert/projects/octane/runs/rehearsal-20261202/control/checkpoints/0-baseline-1",
+    "learning_rate": 5e-05,
+    "entropy_coefficient": 0.001,
+    "recovery_sequence": 45,
+    "last_snapshot_transitions": 251658240
+  },
+  "selected_checkpoint": "/home/robert/projects/octane/runs/rehearsal-20261202/control/checkpoints/0-baseline-1",
+  "latest_checkpoint": "/home/robert/projects/octane/runs/rehearsal-20261202/control/checkpoints/251658240-latest-52",
+  "transition_target_met": true
+}

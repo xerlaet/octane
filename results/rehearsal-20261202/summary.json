@@ -1,0 +1,422 @@
+{
+  "status": "complete",
+  "workflow_seconds": 11518.940149208007,
+  "matched_joint_exposure": true,
+  "results": {
+    "source": {
+      "matches": {
+        "matches": 72,
+        "wins": 58,
+        "losses": 9,
+        "draws": 5,
+        "win_rate": 0.8055555555555556,
+        "average_goal_difference": 11.847222222222221,
+        "by_opponent": {
+          "ball_chaser_v1": {
+            "matches": 24,
+            "wins": 23,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.9583333333333334,
+            "average_goal_difference": 3.75
+          },
+          "current_best": {
+            "matches": 24,
+            "wins": 11,
+            "losses": 9,
+            "draws": 4,
+            "win_rate": 0.4583333333333333,
+            "average_goal_difference": -0.20833333333333334
+          },
+          "old_shaped_101": {
+            "matches": 24,
+            "wins": 24,
+            "losses": 0,
+            "draws": 0,
+            "win_rate": 1.0,
+            "average_goal_difference": 32.0
+          }
+        },
+        "touches_per_minute": 34.53611111111111,
+        "matches_with_contact": 72,
+        "on_target_touch_fraction": 0.22987211453390172,
+        "own_target_touch_fraction": 0.006997506635566637,
+        "wide_touch_fraction": 0.5285932598729188
+      },
+      "air": {
+        "trials": 32,
+        "airborne_contacts": 32,
+        "airborne_success_rate": 1.0,
+        "jump_trials": 32,
+        "goals": 32,
+        "goals_after_airborne_contact": 32
+      },
+      "ground": {
+        "trials": 48,
+        "goals": 48,
+        "conversion_rate": 1.0,
+        "conceded": 0,
+        "contact_trials": 48,
+        "on_target_touch_fraction": 0.9553571428571429
+      },
+      "varied_air": {
+        "trials": 32,
+        "airborne_contacts": 32,
+        "airborne_success_rate": 1.0,
+        "jump_trials": 32,
+        "goals": 18,
+        "goals_after_airborne_contact": 18
+      }
+    },
+    "control": {
+      "matches": {
+        "matches": 72,
+        "wins": 58,
+        "losses": 9,
+        "draws": 5,
+        "win_rate": 0.8055555555555556,
+        "average_goal_difference": 11.847222222222221,
+        "by_opponent": {
+          "ball_chaser_v1": {
+            "matches": 24,
+            "wins": 23,
+            "losses": 0,
+            "draws": 1,
+            "win_rate": 0.9583333333333334,
+            "average_goal_difference": 3.75
+          },
+          "current_best": {
+            "matches": 24,
+            "wins": 11,
+            "losses": 9,
+            "draws": 4,
+            "win_rate": 0.4583333333333333,
+            "average_goal_difference": -0.20833333333333334
+          },
+          "old_shaped_101": {
+            "matches": 24,
+            "wins": 24,
+            "losses": 0,
+            "draws": 0,
+            "win_rate": 1.0,
+            "average_goal_difference": 32.0
+          }
+        },
+        "touches_per_minute": 34.53611111111111,
+        "matches_with_contact": 72,
+        "on_target_touch_fraction": 0.22987211453390172,
+        "own_target_touch_fraction": 0.006997506635566637,
+        "wide_touch_fraction": 0.5285932598729188
+      },
+      "air": {
+        "trials": 32,
+        "airborne_contacts": 32,
+        "airborne_success_rate": 1.0,
+        "jump_trials": 32,
+        "goals": 32,
+        "goals_after_airborne_contact": 32
+      },
+      "ground": {
+        "trials": 48,
+        "goals": 48,
+        "conversion_rate": 1.0,
+        "conceded": 0,
+        "contact_trials": 48,
+        "on_target_touch_fraction": 0.9553571428571429
+      },
+      "varied_air": {
+        "trials": 32,
+        "airborne_contacts": 32,
+        "airborne_success_rate": 1.0,
+        "jump_trials": 32,
+        "goals": 18,
+        "goals_after_airborne_contact": 18
+      }
+    },
+    "rehearsal": {
+      "matches": {
+        "matches": 72,
+        "wins": 59,
+        "losses": 7,
+        "draws": 6,
+        "win_rate": 0.8194444444444444,
+        "average_goal_difference": 12.0,
+        "by_opponent": {
+          "ball_chaser_v1": {
+            "matches": 24,
+            "wins": 24,
+            "losses": 0,
+            "draws": 0,
+            "win_rate": 1.0,
+            "average_goal_difference": 7.416666666666667
+          },
+          "current_best": {
+            "matches": 24,
+            "wins": 11,
+            "losses": 7,
+            "draws": 6,
+            "win_rate": 0.4583333333333333,
+            "average_goal_difference": 0.625
+          },
+          "old_shaped_101": {
+            "matches": 24,
+            "wins": 24,
+            "losses": 0,
+            "draws": 0,
+            "win_rate": 1.0,
+            "average_goal_difference": 27.958333333333332
+          }
+        },
+        "touches_per_minute": 42.81111111111111,
+        "matches_with_contact": 72,
+        "on_target_touch_fraction": 0.16448222164547105,
+        "own_target_touch_fraction": 0.0057098364910459385,
+        "wide_touch_fraction": 0.6180898001557228
+      },
+      "air": {
+        "trials": 32,
+        "airborne_contacts": 32,
+        "airborne_success_rate": 1.0,
+        "jump_trials": 32,
+        "goals": 32,
+        "goals_after_airborne_contact": 32
+      },
+      "ground": {
+        "trials": 48,
+        "goals": 48,
+        "conversion_rate": 1.0,
+        "conceded": 0,
+        "contact_trials": 48,
+        "on_target_touch_fraction": 0.9588477366255144
+      },
+      "varied_air": {
+        "trials": 32,
+        "airborne_contacts": 32,
+        "airborne_success_rate": 1.0,
+        "jump_trials": 32,
+        "goals": 19,
+        "goals_after_airborne_contact": 19
+      }
+    }
+  },
+  "selections": {
+    "control": {
+      "checkpoint": "/home/robert/projects/octane/runs/rehearsal-20261202/control/checkpoints/0-baseline-1",
+      "sha256": "70200f5296a351883de3cf2de3c3d2310c6f46926f00756c5f7d5e2d24462c65",
+      "validation_score": [
+        0.8055555555555556,
+        16,
+        7.777777777777778,
+        31.75925925925926
+      ],
+      "rule": "complete validation win rate, varied airborne contacts, goal difference, contacts/minute; earlier tie; candidate jump/ground gates",
+      "config": {
+        "hidden_sizes": [
+          512,
+          512,
+          256
+        ],
+        "observation_version": "relative_v1",
+        "observation_size": 103,
+        "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655",
+        "contract": {
+          "hidden_sizes": [
+            512,
+            512,
+            256
+          ],
+          "observation_version": "relative_v1",
+          "observation_size": 103,
+          "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655"
+        },
+        "seed": 126101,
+        "collector": "native",
+        "rollout": 32768,
+        "initial_stage": 2,
+        "learning_rate_start": 5e-05,
+        "entropy_start": 0.001,
+        "learning_rate_end": 5e-05,
+        "entropy_end": 0.001,
+        "decay_seconds": 6000.0,
+        "validation_namespace": 2026123000,
+        "validation_matches": 12,
+        "validation_seconds": 180.0,
+        "final_namespace": 2026123001,
+        "final_matches": 24,
+        "final_seconds": 300.0,
+        "opponents": "40% current self-play, 15% script, 45% frozen league",
+        "teacher_enabled": false,
+        "gamma": 0.995,
+        "gae_lambda": 0.95,
+        "reward_profile": "development_v1",
+        "start_profile": "jump_shot_varied_v1",
+        "drill_fraction": 0.1,
+        "reward_components": [
+          "goal",
+          "touch",
+          "approach",
+          "face",
+          "impulse",
+          "potential",
+          "boost",
+          "aerial"
+        ],
+        "reward_definition": "versioned development reward; see reward_profile and source snapshot",
+        "max_transitions": 251658240,
+        "evaluate_every_transitions": 50331648,
+        "snapshot_every_transitions": 25165824,
+        "league_manifest": [
+          {
+            "selection": "/home/robert/projects/octane/results/stability-soak-20261201/training/selection.json",
+            "checkpoint": "/home/robert/projects/octane/runs/stability-soak-20261201/checkpoints/33619968-validation-28",
+            "sha256": "d94b81c518e7b26dc2affdf0875bc5649d22ccddf33ee5009c878a0ed5aee491"
+          },
+          {
+            "selection": "/home/robert/projects/octane/results/shooting-20261201/control/selection.json",
+            "checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/control/checkpoints/8028160-validation-3",
+            "sha256": "db67d728721d1dd4e82026f448d4166fee2b223d095e9c3e2c347d9d06887393"
+          },
+          {
+            "selection": "/home/robert/projects/octane/results/practice-native-20261201/selection.json",
+            "checkpoint": "/home/robert/projects/octane/runs/practice-native-20261201/checkpoints/62390272-latest-24",
+            "sha256": "2e622566a714546a4f189f0f002028867215f1bc775b64c0e7a5c46b172193ab"
+          },
+          {
+            "selection": null,
+            "checkpoint": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+            "sha256": "70200f5296a351883de3cf2de3c3d2310c6f46926f00756c5f7d5e2d24462c65"
+          }
+        ],
+        "league_rolling_limit": 3,
+        "opponent_probabilities": [
+          0.4,
+          0.15,
+          0.45
+        ],
+        "strong_validation": true,
+        "jump_validation": true,
+        "regression_baseline": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+        "selection_baseline": null,
+        "selection_baseline_manifest": null,
+        "rehearsal_data": "/home/robert/projects/octane/runs/rehearsal-data-20261202/reference.npz",
+        "rehearsal_sha256": "684ad1c0e52c4be0db83fdcf069c3a22faa43e6eb8469252378361617a02fa29",
+        "rehearsal_coefficient": 0.0,
+        "workers": 64,
+        "sim_threads": 8,
+        "device": "cuda"
+      },
+      "frozen_before_final": true,
+      "baseline_checkpoint": "/home/robert/projects/octane/runs/rehearsal-20261202/control/checkpoints/0-baseline-1"
+    },
+    "rehearsal": {
+      "checkpoint": "/home/robert/projects/octane/runs/rehearsal-20261202/rehearsal/checkpoints/50331648-validation-10",
+      "sha256": "b6426bb32b4b79abbf73eacfbc7ab2dfcdceb2b265de16d1dadad11ef27eb94b",
+      "validation_score": [
+        0.9444444444444444,
+        16,
+        7.75,
+        47.69444444444444
+      ],
+      "rule": "complete validation win rate, varied airborne contacts, goal difference, contacts/minute; earlier tie; candidate jump/ground gates",
+      "config": {
+        "hidden_sizes": [
+          512,
+          512,
+          256
+        ],
+        "observation_version": "relative_v1",
+        "observation_size": 103,
+        "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655",
+        "contract": {
+          "hidden_sizes": [
+            512,
+            512,
+            256
+          ],
+          "observation_version": "relative_v1",
+          "observation_size": 103,
+          "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655"
+        },
+        "seed": 126101,
+        "collector": "native",
+        "rollout": 32768,
+        "initial_stage": 2,
+        "learning_rate_start": 5e-05,
+        "entropy_start": 0.001,
+        "learning_rate_end": 5e-05,
+        "entropy_end": 0.001,
+        "decay_seconds": 6000.0,
+        "validation_namespace": 2026123000,
+        "validation_matches": 12,
+        "validation_seconds": 180.0,
+        "final_namespace": 2026123001,
+        "final_matches": 24,
+        "final_seconds": 300.0,
+        "opponents": "40% current self-play, 15% script, 45% frozen league",
+        "teacher_enabled": false,
+        "gamma": 0.995,
+        "gae_lambda": 0.95,
+        "reward_profile": "development_v1",
+        "start_profile": "jump_shot_varied_v1",
+        "drill_fraction": 0.1,
+        "reward_components": [
+          "goal",
+          "touch",
+          "approach",
+          "face",
+          "impulse",
+          "potential",
+          "boost",
+          "aerial"
+        ],
+        "reward_definition": "versioned development reward; see reward_profile and source snapshot",
+        "max_transitions": 251658240,
+        "evaluate_every_transitions": 50331648,
+        "snapshot_every_transitions": 25165824,
+        "league_manifest": [
+          {
+            "selection": "/home/robert/projects/octane/results/stability-soak-20261201/training/selection.json",
+            "checkpoint": "/home/robert/projects/octane/runs/stability-soak-20261201/checkpoints/33619968-validation-28",
+            "sha256": "d94b81c518e7b26dc2affdf0875bc5649d22ccddf33ee5009c878a0ed5aee491"
+          },
+          {
+            "selection": "/home/robert/projects/octane/results/shooting-20261201/control/selection.json",
+            "checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/control/checkpoints/8028160-validation-3",
+            "sha256": "db67d728721d1dd4e82026f448d4166fee2b223d095e9c3e2c347d9d06887393"
+          },
+          {
+            "selection": "/home/robert/projects/octane/results/practice-native-20261201/selection.json",
+            "checkpoint": "/home/robert/projects/octane/runs/practice-native-20261201/checkpoints/62390272-latest-24",
+            "sha256": "2e622566a714546a4f189f0f002028867215f1bc775b64c0e7a5c46b172193ab"
+          },
+          {
+            "selection": null,
+            "checkpoint": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+            "sha256": "70200f5296a351883de3cf2de3c3d2310c6f46926f00756c5f7d5e2d24462c65"
+          }
+        ],
+        "league_rolling_limit": 3,
+        "opponent_probabilities": [
+          0.4,
+          0.15,
+          0.45
+        ],
+        "strong_validation": true,
+        "jump_validation": true,
+        "regression_baseline": "/home/robert/projects/octane/runs/overnight-20261201/checkpoints/285507584-validation-53",
+        "selection_baseline": null,
+        "selection_baseline_manifest": null,
+        "rehearsal_data": "/home/robert/projects/octane/runs/rehearsal-data-20261202/reference.npz",
+        "rehearsal_sha256": "684ad1c0e52c4be0db83fdcf069c3a22faa43e6eb8469252378361617a02fa29",
+        "rehearsal_coefficient": 0.1,
+        "workers": 64,
+        "sim_threads": 8,
+        "device": "cuda"
+      },
+      "frozen_before_final": true,
+      "baseline_checkpoint": "/home/robert/projects/octane/runs/rehearsal-20261202/rehearsal/checkpoints/0-baseline-1"
+    }
+  },
+  "preferred_before_final": "rehearsal",
+  "limits": "One paired training seed, conditional on a previously selected source; no across-seed uncertainty/significance. Matched joint exposure does not imply matched learner samples or drill transition shares. Training opponents evolve with each arm. Source is also a league anchor, not an unseen opponent. All-Star is not available in RocketSim. Fixed arm order prevents parallel GPU contention, but timing is not a speed comparison."
+}

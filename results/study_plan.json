@@ -1,0 +1,85 @@
+{
+  "user_budget_seconds_after_pilots": 3600,
+  "training_timesteps_per_seed": 4000000,
+  "conditions": [
+    "simple",
+    "shaped"
+  ],
+  "training_seeds": [
+    101,
+    102,
+    103
+  ],
+  "pilot_training_seconds": {
+    "simple": 94.42275335999875,
+    "shaped": 115.43147427600343
+  },
+  "estimated_training_seconds": 2518.250731632026,
+  "rationale": "Four million steps per job leaves time for validation and 600 final test matches. No reward weights changed after pilots.",
+  "training_plan": {
+    "created_utc": "2026-12-01T05:11:34.292536+00:00",
+    "timesteps": 4000000,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "matches": 8,
+    "seconds": 300,
+    "validation_seed": 42,
+    "checkpoint_fractions": [
+      0.025,
+      0.125,
+      0.5,
+      1.0
+    ],
+    "config_sha256": {
+      "simple": "e74f19857fd3c6c6f880bad4907e3d1b24e8b2ef34cbba6d6baa781e7a8512aa",
+      "shaped": "f56a07c06b27c222e12460ac6649dec69e305159d00c0d9e730e2d04e233e8f0"
+    },
+    "selection": "Among trained validation checkpoints: max win rate; then goal difference; then earliest. Step zero is diagnostic only.",
+    "validation_schedule": [
+      {
+        "match": 0,
+        "seed": 3444837047,
+        "policy_team": 0
+      },
+      {
+        "match": 1,
+        "seed": 3444837047,
+        "policy_team": 1
+      },
+      {
+        "match": 2,
+        "seed": 1896493428,
+        "policy_team": 0
+      },
+      {
+        "match": 3,
+        "seed": 1896493428,
+        "policy_team": 1
+      },
+      {
+        "match": 4,
+        "seed": 697079281,
+        "policy_team": 0
+      },
+      {
+        "match": 5,
+        "seed": 697079281,
+        "policy_team": 1
+      },
+      {
+        "match": 6,
+        "seed": 1494732172,
+        "policy_team": 0
+      },
+      {
+        "match": 7,
+        "seed": 1494732172,
+        "policy_team": 1
+      }
+    ],
+    "test_accessed": false
+  }
+}

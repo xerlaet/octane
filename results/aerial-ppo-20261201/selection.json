@@ -1,0 +1,108 @@
+{
+  "checkpoint": "/home/robert/projects/octane/runs/aerial-ppo-20261201/training/checkpoints/24516224-latest-14",
+  "sha256": "8877870cb062fa03340d6b807fb4c6345abb52431c6128f033cb0bade30c776f",
+  "frozen_before_final": true,
+  "rule": ">=50% airborne contacts, >=25% goals after airborne contact; ground shooting goals >= baseline-1; match wins >= baseline-2/24; GD >= baseline-0.5; eligible candidates: airborne goals, then match win rate, GD, airborne contacts; earliest tie; fallback strong ground baseline",
+  "baseline": {
+    "checkpoint": "/home/robert/projects/octane/runs/stability-soak-20261201/checkpoints/33619968-validation-28",
+    "sha256": "d94b81c518e7b26dc2affdf0875bc5649d22ccddf33ee5009c878a0ed5aee491",
+    "validation_score": [
+      0.7777777777777778,
+      2.1666666666666665,
+      15.777777777777779
+    ],
+    "rule": "complete validation win rate, goal difference, contacts/minute; earlier tie",
+    "config": {
+      "hidden_sizes": [
+        512,
+        512,
+        256
+      ],
+      "observation_version": "relative_v1",
+      "observation_size": 103,
+      "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655",
+      "contract": {
+        "hidden_sizes": [
+          512,
+          512,
+          256
+        ],
+        "observation_version": "relative_v1",
+        "observation_size": 103,
+        "action_sha256": "86baa15c48c42c497f3ea0fe62efeb49e4a8241cb3191957822e453cd2d0b655"
+      },
+      "seed": 95104,
+      "collector": "native",
+      "rollout": 32768,
+      "initial_stage": 2,
+      "learning_rate_start": 4.9999999999999996e-05,
+      "entropy_start": 0.001,
+      "learning_rate_end": 5e-05,
+      "entropy_end": 0.001,
+      "decay_seconds": 1200.0,
+      "validation_namespace": 2026120650,
+      "validation_matches": 6,
+      "validation_seconds": 60.0,
+      "final_namespace": 2026120651,
+      "final_matches": 8,
+      "final_seconds": 120.0,
+      "opponents": "40% current self-play, 15% script, 45% frozen league",
+      "teacher_enabled": false,
+      "gamma": 0.995,
+      "gae_lambda": 0.95,
+      "reward_profile": "development_v1",
+      "start_profile": "shooting_v1",
+      "reward_components": [
+        "goal",
+        "touch",
+        "approach",
+        "face",
+        "impulse",
+        "potential",
+        "boost",
+        "aerial"
+      ],
+      "reward_definition": "versioned development reward; see reward_profile and source snapshot",
+      "max_transitions": 0,
+      "evaluate_every_transitions": 0,
+      "snapshot_every_transitions": 0,
+      "league_manifest": [
+        {
+          "selection": "/home/robert/projects/octane/results/shooting-20261201/control/selection.json",
+          "checkpoint": "/home/robert/projects/octane/runs/shooting-20261201/control/checkpoints/8028160-validation-3",
+          "sha256": "db67d728721d1dd4e82026f448d4166fee2b223d095e9c3e2c347d9d06887393"
+        },
+        {
+          "selection": "/home/robert/projects/octane/results/practice-native-20261201/selection.json",
+          "checkpoint": "/home/robert/projects/octane/runs/practice-native-20261201/checkpoints/62390272-latest-24",
+          "sha256": "2e622566a714546a4f189f0f002028867215f1bc775b64c0e7a5c46b172193ab"
+        },
+        {
+          "selection": "/home/robert/projects/octane/results/playable-20261201/selection.json",
+          "checkpoint": "/home/robert/projects/octane/runs/playable-20261201/checkpoints/17067960",
+          "sha256": "7ce12acbb1e85d2771cdb3aff8b60e31a98f58618d40177d9a95a5ddfad17a8f"
+        }
+      ],
+      "league_rolling_limit": 3,
+      "opponent_probabilities": [
+        0.4,
+        0.15,
+        0.45
+      ],
+      "strong_validation": true,
+      "regression_baseline": "/home/robert/projects/octane/runs/league-pilots-20261201/ground/checkpoints/0-baseline-1",
+      "workers": 64,
+      "sim_threads": 8,
+      "device": "cuda"
+    },
+    "frozen_before_final": true,
+    "baseline_checkpoint": "/home/robert/projects/octane/runs/stability-soak-20261201/checkpoints/0-baseline-1"
+  },
+  "validation_score": [
+    16,
+    0.75,
+    5.416666666666667,
+    16
+  ],
+  "selected_is_source": false
+}

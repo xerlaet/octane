@@ -1,0 +1,16 @@
+{
+  "simple": {
+    "training_seeds": 3,
+    "win_rate_mean": 0.25,
+    "win_rate_std": 0.060827625302982205,
+    "average_goal_difference_mean": -2.68,
+    "average_goal_difference_std": 2.500539941692594
+  },
+  "shaped": {
+    "training_seeds": 3,
+    "win_rate_mean": 0.3433333333333333,
+    "win_rate_std": 0.2294195574342635,
+    "average_goal_difference_mean": -0.9633333333333334,
+    "average_goal_difference_std": 1.8901410882083203
+  }
+}

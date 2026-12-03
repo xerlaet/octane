@@ -1,0 +1,14 @@
+{
+  "name": "octane-presentation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev slides.md --open",
+    "build": "slidev build slides.md --base ./",
+    "export": "slidev export slides.md --output octane-presentation.pdf"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.2.1",
+    "@slidev/theme-default": "0.25.0"
+  }
+}

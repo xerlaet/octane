@@ -1,0 +1,20 @@
+{
+  "verified_utc": "2026-12-02T23:09:02.475360+00:00",
+  "root_tests": {
+    "passed": 99,
+    "skipped": 1
+  },
+  "additional_targeted_tests_passed": 5,
+  "lint_format": "passed including deployment",
+  "shell_syntax": "passed",
+  "smoke": "results/rehearsal-smoke-20261202/summary.json",
+  "smoke_plot_export": "passed",
+  "service_active": true,
+  "service_started_central": "2026-12-02 17:07:38",
+  "absolute_cutoff_central": "2026-12-02 21:30:00",
+  "baseline_complete": true,
+  "observed_joint_transitions": 1081344,
+  "observed_optimizer_steps": 297,
+  "initial_game_overlap": "Rocket League/RLBot open at launch; user asked to close; no throughput-comparison claim",
+  "status": "training_in_progress"
+}

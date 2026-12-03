@@ -1,0 +1,23 @@
+#:schema https://rlbot.org/schemas/match.json
+[rlbot]
+launcher = "Custom"
+launcher_arg = "heroic"
+auto_start_agents = true
+wait_for_agents = true
+
+[match]
+game_mode = "Soccar"
+game_map_upk = "Stadium_P"
+skip_replays = false
+existing_match_behavior = "Restart"
+enable_state_setting = false
+auto_save_replay = true
+freeplay = false
+
+[[cars]]
+type = "Human"
+team = "Blue"
+
+[[cars]]
+config_file = "bot.toml"
+team = "Orange"

@@ -1,0 +1,625 @@
+{
+  "selection_rule": "trained checkpoints only: max validation win rate; then goal difference; then earliest",
+  "selected": [
+    {
+      "condition": "simple",
+      "training_seed": 101,
+      "checkpoint": "/home/robert/projects/octane/runs/simple-20261201T051135552367Z/checkpoints/100012",
+      "validation_win_rate": 0.125,
+      "validation_goal_difference": -3.875,
+      "sha256": "5109fc78e697be18240bd5a11f34f4ff88ae5241e9e886068c05c689eba729bd"
+    },
+    {
+      "condition": "shaped",
+      "training_seed": 101,
+      "checkpoint": "/home/robert/projects/octane/runs/shaped-20261201T051821665490Z/checkpoints/4000448",
+      "validation_win_rate": 0.25,
+      "validation_goal_difference": -2.875,
+      "sha256": "4b9893f228f5018b0a3e4b862abe3197c789275c4ef4b834af19eb26206b1370"
+    },
+    {
+      "condition": "simple",
+      "training_seed": 102,
+      "checkpoint": "/home/robert/projects/octane/runs/simple-20261201T052641500490Z/checkpoints/500054",
+      "validation_win_rate": 0.0,
+      "validation_goal_difference": -5.125,
+      "sha256": "e278877af015275e6b0995667afe1ecf5000871fc3ae5456ebc8c7c657985f08"
+    },
+    {
+      "condition": "shaped",
+      "training_seed": 102,
+      "checkpoint": "/home/robert/projects/octane/runs/shaped-20261201T053341514049Z/checkpoints/4000468",
+      "validation_win_rate": 0.125,
+      "validation_goal_difference": -4.0,
+      "sha256": "5ed735e308468cec1f3c646dc1b4e898c8721f8999026468d4f2e0d1495757cb"
+    },
+    {
+      "condition": "simple",
+      "training_seed": 103,
+      "checkpoint": "/home/robert/projects/octane/runs/simple-20261201T054157431189Z/checkpoints/100012",
+      "validation_win_rate": 0.125,
+      "validation_goal_difference": -7.625,
+      "sha256": "d86a666f86b9e32b22aafd1e9cd4a3f43e138363a8548db0ea397a08c6ee3f6d"
+    },
+    {
+      "condition": "shaped",
+      "training_seed": 103,
+      "checkpoint": "/home/robert/projects/octane/runs/shaped-20261201T054846017482Z/checkpoints/500062",
+      "validation_win_rate": 0.0,
+      "validation_goal_difference": -6.125,
+      "sha256": "0b519eab0cb782aab705db96cdfaf78562728ec2ddb10927924072cfbca3af90"
+    }
+  ],
+  "matches_per_seed": 100,
+  "seconds": 300,
+  "test_root_seed": 42,
+  "test_schedule": [
+    {
+      "match": 0,
+      "seed": 3329053876,
+      "policy_team": 0
+    },
+    {
+      "match": 1,
+      "seed": 3329053876,
+      "policy_team": 1
+    },
+    {
+      "match": 2,
+      "seed": 2134191843,
+      "policy_team": 0
+    },
+    {
+      "match": 3,
+      "seed": 2134191843,
+      "policy_team": 1
+    },
+    {
+      "match": 4,
+      "seed": 2436437895,
+      "policy_team": 0
+    },
+    {
+      "match": 5,
+      "seed": 2436437895,
+      "policy_team": 1
+    },
+    {
+      "match": 6,
+      "seed": 13771258,
+      "policy_team": 0
+    },
+    {
+      "match": 7,
+      "seed": 13771258,
+      "policy_team": 1
+    },
+    {
+      "match": 8,
+      "seed": 1462229373,
+      "policy_team": 0
+    },
+    {
+      "match": 9,
+      "seed": 1462229373,
+      "policy_team": 1
+    },
+    {
+      "match": 10,
+      "seed": 2248537184,
+      "policy_team": 0
+    },
+    {
+      "match": 11,
+      "seed": 2248537184,
+      "policy_team": 1
+    },
+    {
+      "match": 12,
+      "seed": 2188516665,
+      "policy_team": 0
+    },
+    {
+      "match": 13,
+      "seed": 2188516665,
+      "policy_team": 1
+    },
+    {
+      "match": 14,
+      "seed": 2737586632,
+      "policy_team": 0
+    },
+    {
+      "match": 15,
+      "seed": 2737586632,
+      "policy_team": 1
+    },
+    {
+      "match": 16,
+      "seed": 1636764939,
+      "policy_team": 0
+    },
+    {
+      "match": 17,
+      "seed": 1636764939,
+      "policy_team": 1
+    },
+    {
+      "match": 18,
+      "seed": 4029204688,
+      "policy_team": 0
+    },
+    {
+      "match": 19,
+      "seed": 4029204688,
+      "policy_team": 1
+    },
+    {
+      "match": 20,
+      "seed": 2052318847,
+      "policy_team": 0
+    },
+    {
+      "match": 21,
+      "seed": 2052318847,
+      "policy_team": 1
+    },
+    {
+      "match": 22,
+      "seed": 754147613,
+      "policy_team": 0
+    },
+    {
+      "match": 23,
+      "seed": 754147613,
+      "policy_team": 1
+    },
+    {
+      "match": 24,
+      "seed": 2638278883,
+      "policy_team": 0
+    },
+    {
+      "match": 25,
+      "seed": 2638278883,
+      "policy_team": 1
+    },
+    {
+      "match": 26,
+      "seed": 100706267,
+      "policy_team": 0
+    },
+    {
+      "match": 27,
+      "seed": 100706267,
+      "policy_team": 1
+    },
+    {
+      "match": 28,
+      "seed": 3282634134,
+      "policy_team": 0
+    },
+    {
+      "match": 29,
+      "seed": 3282634134,
+      "policy_team": 1
+    },
+    {
+      "match": 30,
+      "seed": 2546732002,
+      "policy_team": 0
+    },
+    {
+      "match": 31,
+      "seed": 2546732002,
+      "policy_team": 1
+    },
+    {
+      "match": 32,
+      "seed": 3659993424,
+      "policy_team": 0
+    },
+    {
+      "match": 33,
+      "seed": 3659993424,
+      "policy_team": 1
+    },
+    {
+      "match": 34,
+      "seed": 3998299522,
+      "policy_team": 0
+    },
+    {
+      "match": 35,
+      "seed": 3998299522,
+      "policy_team": 1
+    },
+    {
+      "match": 36,
+      "seed": 569373386,
+      "policy_team": 0
+    },
+    {
+      "match": 37,
+      "seed": 569373386,
+      "policy_team": 1
+    },
+    {
+      "match": 38,
+      "seed": 3274451997,
+      "policy_team": 0
+    },
+    {
+      "match": 39,
+      "seed": 3274451997,
+      "policy_team": 1
+    },
+    {
+      "match": 40,
+      "seed": 2919912252,
+      "policy_team": 0
+    },
+    {
+      "match": 41,
+      "seed": 2919912252,
+      "policy_team": 1
+    },
+    {
+      "match": 42,
+      "seed": 4058920394,
+      "policy_team": 0
+    },
+    {
+      "match": 43,
+      "seed": 4058920394,
+      "policy_team": 1
+    },
+    {
+      "match": 44,
+      "seed": 2123970655,
+      "policy_team": 0
+    },
+    {
+      "match": 45,
+      "seed": 2123970655,
+      "policy_team": 1
+    },
+    {
+      "match": 46,
+      "seed": 3415289622,
+      "policy_team": 0
+    },
+    {
+      "match": 47,
+      "seed": 3415289622,
+      "policy_team": 1
+    },
+    {
+      "match": 48,
+      "seed": 1910202036,
+      "policy_team": 0
+    },
+    {
+      "match": 49,
+      "seed": 1910202036,
+      "policy_team": 1
+    },
+    {
+      "match": 50,
+      "seed": 3947137033,
+      "policy_team": 0
+    },
+    {
+      "match": 51,
+      "seed": 3947137033,
+      "policy_team": 1
+    },
+    {
+      "match": 52,
+      "seed": 1396475382,
+      "policy_team": 0
+    },
+    {
+      "match": 53,
+      "seed": 1396475382,
+      "policy_team": 1
+    },
+    {
+      "match": 54,
+      "seed": 3420411494,
+      "policy_team": 0
+    },
+    {
+      "match": 55,
+      "seed": 3420411494,
+      "policy_team": 1
+    },
+    {
+      "match": 56,
+      "seed": 3049812762,
+      "policy_team": 0
+    },
+    {
+      "match": 57,
+      "seed": 3049812762,
+      "policy_team": 1
+    },
+    {
+      "match": 58,
+      "seed": 3459555230,
+      "policy_team": 0
+    },
+    {
+      "match": 59,
+      "seed": 3459555230,
+      "policy_team": 1
+    },
+    {
+      "match": 60,
+      "seed": 2446441635,
+      "policy_team": 0
+    },
+    {
+      "match": 61,
+      "seed": 2446441635,
+      "policy_team": 1
+    },
+    {
+      "match": 62,
+      "seed": 730038600,
+      "policy_team": 0
+    },
+    {
+      "match": 63,
+      "seed": 730038600,
+      "policy_team": 1
+    },
+    {
+      "match": 64,
+      "seed": 3616012249,
+      "policy_team": 0
+    },
+    {
+      "match": 65,
+      "seed": 3616012249,
+      "policy_team": 1
+    },
+    {
+      "match": 66,
+      "seed": 2600025322,
+      "policy_team": 0
+    },
+    {
+      "match": 67,
+      "seed": 2600025322,
+      "policy_team": 1
+    },
+    {
+      "match": 68,
+      "seed": 4161493998,
+      "policy_team": 0
+    },
+    {
+      "match": 69,
+      "seed": 4161493998,
+      "policy_team": 1
+    },
+    {
+      "match": 70,
+      "seed": 622810370,
+      "policy_team": 0
+    },
+    {
+      "match": 71,
+      "seed": 622810370,
+      "policy_team": 1
+    },
+    {
+      "match": 72,
+      "seed": 3205717296,
+      "policy_team": 0
+    },
+    {
+      "match": 73,
+      "seed": 3205717296,
+      "policy_team": 1
+    },
+    {
+      "match": 74,
+      "seed": 2641484167,
+      "policy_team": 0
+    },
+    {
+      "match": 75,
+      "seed": 2641484167,
+      "policy_team": 1
+    },
+    {
+      "match": 76,
+      "seed": 485281044,
+      "policy_team": 0
+    },
+    {
+      "match": 77,
+      "seed": 485281044,
+      "policy_team": 1
+    },
+    {
+      "match": 78,
+      "seed": 1220856037,
+      "policy_team": 0
+    },
+    {
+      "match": 79,
+      "seed": 1220856037,
+      "policy_team": 1
+    },
+    {
+      "match": 80,
+      "seed": 2712757873,
+      "policy_team": 0
+    },
+    {
+      "match": 81,
+      "seed": 2712757873,
+      "policy_team": 1
+    },
+    {
+      "match": 82,
+      "seed": 633531394,
+      "policy_team": 0
+    },
+    {
+      "match": 83,
+      "seed": 633531394,
+      "policy_team": 1
+    },
+    {
+      "match": 84,
+      "seed": 1088153248,
+      "policy_team": 0
+    },
+    {
+      "match": 85,
+      "seed": 1088153248,
+      "policy_team": 1
+    },
+    {
+      "match": 86,
+      "seed": 2276546063,
+      "policy_team": 0
+    },
+    {
+      "match": 87,
+      "seed": 2276546063,
+      "policy_team": 1
+    },
+    {
+      "match": 88,
+      "seed": 2066014223,
+      "policy_team": 0
+    },
+    {
+      "match": 89,
+      "seed": 2066014223,
+      "policy_team": 1
+    },
+    {
+      "match": 90,
+      "seed": 1516483357,
+      "policy_team": 0
+    },
+    {
+      "match": 91,
+      "seed": 1516483357,
+      "policy_team": 1
+    },
+    {
+      "match": 92,
+      "seed": 3579417510,
+      "policy_team": 0
+    },
+    {
+      "match": 93,
+      "seed": 3579417510,
+      "policy_team": 1
+    },
+    {
+      "match": 94,
+      "seed": 2275190673,
+      "policy_team": 0
+    },
+    {
+      "match": 95,
+      "seed": 2275190673,
+      "policy_team": 1
+    },
+    {
+      "match": 96,
+      "seed": 1630219979,
+      "policy_team": 0
+    },
+    {
+      "match": 97,
+      "seed": 1630219979,
+      "policy_team": 1
+    },
+    {
+      "match": 98,
+      "seed": 706415061,
+      "policy_team": 0
+    },
+    {
+      "match": 99,
+      "seed": 706415061,
+      "policy_team": 1
+    }
+  ],
+  "training_plan": {
+    "created_utc": "2026-12-01T05:11:34.292536+00:00",
+    "timesteps": 4000000,
+    "seeds": [
+      101,
+      102,
+      103
+    ],
+    "matches": 8,
+    "seconds": 300,
+    "validation_seed": 42,
+    "checkpoint_fractions": [
+      0.025,
+      0.125,
+      0.5,
+      1.0
+    ],
+    "config_sha256": {
+      "simple": "e74f19857fd3c6c6f880bad4907e3d1b24e8b2ef34cbba6d6baa781e7a8512aa",
+      "shaped": "f56a07c06b27c222e12460ac6649dec69e305159d00c0d9e730e2d04e233e8f0"
+    },
+    "selection": "Among trained validation checkpoints: max win rate; then goal difference; then earliest. Step zero is diagnostic only.",
+    "validation_schedule": [
+      {
+        "match": 0,
+        "seed": 3444837047,
+        "policy_team": 0
+      },
+      {
+        "match": 1,
+        "seed": 3444837047,
+        "policy_team": 1
+      },
+      {
+        "match": 2,
+        "seed": 1896493428,
+        "policy_team": 0
+      },
+      {
+        "match": 3,
+        "seed": 1896493428,
+        "policy_team": 1
+      },
+      {
+        "match": 4,
+        "seed": 697079281,
+        "policy_team": 0
+      },
+      {
+        "match": 5,
+        "seed": 697079281,
+        "policy_team": 1
+      },
+      {
+        "match": 6,
+        "seed": 1494732172,
+        "policy_team": 0
+      },
+      {
+        "match": 7,
+        "seed": 1494732172,
+        "policy_team": 1
+      }
+    ],
+    "test_accessed": false
+  },
+  "note": "Written before any test match; no test-driven checkpoint reselection."
+}

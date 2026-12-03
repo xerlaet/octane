@@ -1,0 +1,92 @@
+[
+  {
+    "condition": "shaped",
+    "timesteps": 0,
+    "training_seeds": 3,
+    "win_rate_mean": 0.0,
+    "win_rate_std": 0.0,
+    "average_goal_difference_mean": -4.458333333333333,
+    "average_goal_difference_std": 0.7938566201357354
+  },
+  {
+    "condition": "shaped",
+    "timesteps": 100000,
+    "training_seeds": 3,
+    "win_rate_mean": 0.0,
+    "win_rate_std": 0.0,
+    "average_goal_difference_mean": -6.0,
+    "average_goal_difference_std": 1.8498310733685928
+  },
+  {
+    "condition": "shaped",
+    "timesteps": 500000,
+    "training_seeds": 3,
+    "win_rate_mean": 0.0,
+    "win_rate_std": 0.0,
+    "average_goal_difference_mean": -7.208333333333333,
+    "average_goal_difference_std": 2.4377670793850124
+  },
+  {
+    "condition": "shaped",
+    "timesteps": 2000000,
+    "training_seeds": 3,
+    "win_rate_mean": 0.0,
+    "win_rate_std": 0.0,
+    "average_goal_difference_mean": -7.125,
+    "average_goal_difference_std": 0.875
+  },
+  {
+    "condition": "shaped",
+    "timesteps": 4000000,
+    "training_seeds": 3,
+    "win_rate_mean": 0.125,
+    "win_rate_std": 0.125,
+    "average_goal_difference_mean": -5.916666666666667,
+    "average_goal_difference_std": 4.330728383694057
+  },
+  {
+    "condition": "simple",
+    "timesteps": 0,
+    "training_seeds": 3,
+    "win_rate_mean": 0.0,
+    "win_rate_std": 0.0,
+    "average_goal_difference_mean": -4.458333333333333,
+    "average_goal_difference_std": 0.7938566201357354
+  },
+  {
+    "condition": "simple",
+    "timesteps": 100000,
+    "training_seeds": 3,
+    "win_rate_mean": 0.08333333333333333,
+    "win_rate_std": 0.07216878364870323,
+    "average_goal_difference_mean": -5.833333333333333,
+    "average_goal_difference_std": 1.8805473493994596
+  },
+  {
+    "condition": "simple",
+    "timesteps": 500000,
+    "training_seeds": 3,
+    "win_rate_mean": 0.0,
+    "win_rate_std": 0.0,
+    "average_goal_difference_mean": -7.541666666666667,
+    "average_goal_difference_std": 2.1262251370288454
+  },
+  {
+    "condition": "simple",
+    "timesteps": 2000000,
+    "training_seeds": 3,
+    "win_rate_mean": 0.0,
+    "win_rate_std": 0.0,
+    "average_goal_difference_mean": -6.958333333333333,
+    "average_goal_difference_std": 2.22322026199235
+  },
+  {
+    "condition": "simple",
+    "timesteps": 4000000,
+    "training_seeds": 3,
+    "win_rate_mean": 0.0,
+    "win_rate_std": 0.0,
+    "average_goal_difference_mean": -6.5,
+    "average_goal_difference_std": 2.384848003542364
+  }
+]

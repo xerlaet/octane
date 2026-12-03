@@ -1,0 +1,8 @@
+[blue_loadout]
+car_id = 23
+team_color_id = 60
+custom_color_id = 0
+[orange_loadout]
+car_id = 23
+team_color_id = 3
+custom_color_id = 0

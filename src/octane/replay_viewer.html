@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Octane match replay</title>
+<style>
+body{margin:0;background:#101722;color:#e8eef8;font:16px system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:24px}h1{margin:0 0 6px;font-size:26px}
+p{color:#aebbd0}canvas{display:block;background:#152b2e;width:100%;max-height:70vh;object-fit:contain;border-radius:12px}
+.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+button,select{background:#263449;border:1px solid #52617a;border-radius:6px;color:white;padding:9px 14px;font:inherit}
+input{flex:1;min-width:160px;accent-color:#70b1ff}#status{font-variant-numeric:tabular-nums}
+</style>
+<main><h1>Octane · match replay</h1><p id="description"></p>
+<canvas id="field" width="900" height="780" aria-label="Top-down Rocket League replay"></canvas>
+<div class="controls"><button id="play">Play</button><button id="restart">Restart</button>
+<input id="seek" type="range" min="0" value="0" aria-label="Replay position">
+<select id="speed" aria-label="Playback speed"><option value="0.25">0.25×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+<output id="status"></output></div>
+<p>Blue defends the bottom goal; orange defends the top. The policy car has a white outline.
+Space: play/pause. Arrow keys: step frames. Height is shown by the ball halo. This is a top-down simulator replay.</p></main>
+<script id="replay-data" type="application/json">__REPLAY_DATA__</script>
+<script>
+const replay=JSON.parse(document.getElementById('replay-data').textContent);
+const frames=replay.frames, canvas=document.getElementById('field'),ctx=canvas.getContext('2d');
+const seek=document.getElementById('seek'),play=document.getElementById('play'),speed=document.getElementById('speed');
+let index=0,playing=false,last=null,clock=0;
+seek.max=frames.length-1;
+document.getElementById('description').textContent=(replay.metadata.label||'Policy vs ball chaser')+' · '+(replay.policy_team===0?'Blue':'Orange')+' policy';
+const point=(p)=>[450+p[0]*0.066,390-p[1]*0.066];
+function draw(){
+ const f=frames[index]; if(!f)return;
+ ctx.clearRect(0,0,900,780);ctx.fillStyle='#152b2e';ctx.fillRect(0,0,900,780);
+ ctx.strokeStyle='#b9d5d0';ctx.lineWidth=3;ctx.strokeRect(180,52,540,676);
+ ctx.beginPath();ctx.moveTo(180,390);ctx.lineTo(720,390);ctx.stroke();
+ ctx.beginPath();ctx.arc(450,390,60,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle='#4d94ee';ctx.fillRect(391,728,118,28);ctx.fillStyle='#ed9b48';ctx.fillRect(391,24,118,28);
+ ctx.font='bold 22px system-ui';ctx.textAlign='left';ctx.fillStyle='#80baff';ctx.fillText('BLUE '+f.score[0],24,36);
+ ctx.textAlign='right';ctx.fillStyle='#ffc179';ctx.fillText('ORANGE '+f.score[1],876,36);
+ for(const c of f.cars){const p=point(c.pos),a=Math.atan2(-c.forward[1],c.forward[0]);
+ ctx.save();ctx.translate(...p);ctx.rotate(a);ctx.fillStyle=c.team===0?'#4d94ee':'#f19a42';ctx.fillRect(-9,-6,18,12);
+ ctx.strokeStyle=c.team===replay.policy_team?'white':'#111';ctx.lineWidth=2;ctx.strokeRect(-9,-6,18,12);
+ ctx.beginPath();ctx.moveTo(5,0);ctx.lineTo(16,0);ctx.stroke();ctx.restore();
+ ctx.fillStyle='#d7e4f7';ctx.font='12px system-ui';ctx.textAlign='center';ctx.fillText(Math.round(c.boost)+' boost',p[0],p[1]+23);}
+ const b=point(f.ball);ctx.beginPath();ctx.arc(...b,7+Math.min(f.ball[2]/160,12),0,Math.PI*2);ctx.strokeStyle='#ffffff55';ctx.stroke();
+ ctx.beginPath();ctx.arc(...b,7,0,Math.PI*2);ctx.fillStyle='#f6f0d4';ctx.fill();
+ seek.value=index;document.getElementById('status').textContent=f.t.toFixed(1)+' / '+frames.at(-1).t.toFixed(1)+' s';
+}
+function toggle(){playing=!playing;if(playing&&index===frames.length-1){index=0;clock=frames[0].t;}last=null;play.textContent=playing?'Pause':'Play';}
+play.onclick=toggle;document.getElementById('restart').onclick=()=>{index=0;clock=0;draw();};
+seek.oninput=()=>{index=+seek.value;clock=frames[index].t;draw();};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='SELECT'||e.target.tagName==='INPUT')return;
+if(e.code==='Space'){e.preventDefault();toggle();}if(e.code==='ArrowRight'||e.code==='ArrowLeft'){e.preventDefault();playing=false;play.textContent='Play';index=Math.max(0,Math.min(frames.length-1,index+(e.code==='ArrowRight'?1:-1)));clock=frames[index].t;draw();}});
+function tick(now){if(playing){if(last!==null)clock+=(now-last)/1000*(+speed.value);while(index<frames.length-1&&frames[index+1].t<=clock)index++;
+if(index===frames.length-1){playing=false;play.textContent='Play';}draw();}last=now;requestAnimationFrame(tick);}
+draw();requestAnimationFrame(tick);
+</script></html>

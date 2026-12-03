@@ -1,0 +1,17 @@
+# Pilot budget, not the final experimental budget. Self-play training.
+seed = 42
+workers = 4
+timesteps = 1000000
+batch_size = 10000
+minibatch_size = 2500
+hidden_sizes = [256, 256]
+device = "auto"
+checkpoint_every = 100000
+ppo_epochs = 1
+entropy_coefficient = 0.01
+policy_lr = 0.00005
+critic_lr = 0.00005
+
+[rewards]
+goal = 10.0
+touch = 0.1

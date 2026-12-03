@@ -1,0 +1,8 @@
+# Pipeline validation only; this budget will not produce a competent player.
+seed = 42
+workers = 2
+timesteps = 4096
+batch_size = 1024
+minibatch_size = 256
+hidden_sizes = [64, 64]
+device = "auto"

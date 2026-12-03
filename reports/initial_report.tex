@@ -1,0 +1,162 @@
+\documentclass[10pt,letterpaper]{article}
+
+%% ------------------------------------------------------------------
+%% Layout and fonts (conference-paper look; standard packages only)
+%% ------------------------------------------------------------------
+\usepackage[margin=1in]{geometry}
+\usepackage{mathptmx}                % Times text and math
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,multirow}
+\usepackage{enumitem}
+\setlist{nosep,leftmargin=*}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor}
+\usepackage[round]{natbib}           % \citep{key}, \citet{key}
+\usepackage[colorlinks,allcolors=blue!50!black]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\normalsize\bfseries}{}{0pt}{}[.]
+\titlespacing*{\section}{0pt}{1.6ex plus .4ex minus .2ex}{0.9ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .3ex minus .2ex}{0.6ex plus .2ex}
+\titlespacing*{\paragraph}{0pt}{0.8ex}{0.6em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\fancyhead[L]{\small CS 6375 Machine Learning}
+\fancyhead[R]{\small Initial Project Report}
+\fancyfoot[C]{\small\thepage}
+
+%% ------------------------------------------------------------------
+%% Title block: rules above and below the title, authors underneath
+%% ------------------------------------------------------------------
+\makeatletter
+\renewcommand{\maketitle}{\par\begingroup
+  \centering
+  \hrule height 2pt \vskip 0.12in
+  {\LARGE\bfseries \@title\par}
+  \vskip 0.1in \hrule height 0.6pt \vskip 0.15in
+  \begin{tabular}[t]{c}\@author\end{tabular}\par
+  \vskip 0.2in
+  \endgroup}
+\makeatother
+% Use \And between authors to place them side by side.
+\def\And{\end{tabular}\hspace{2.5em}\begin{tabular}[t]{c}\ignorespaces}
+
+%% ------------------------------------------------------------------
+%% Helpers
+%% ------------------------------------------------------------------
+% Gray italic instructions. Set \guidefalse to hide ALL of them before submitting.
+\newif\ifguide
+\guidefalse
+\newcommand{\guide}[1]{\ifguide{\par\small\itshape\color{gray!70!black}#1\par}\fi}
+% Red reminders to yourself; delete before submitting.
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+
+
+%% Bibliography entries live inside this file so it compiles on its own.
+%% Add your own entries here (BibTeX format) and cite them with \citep{key}.
+\begin{filecontents*}{references.bib}
+@inproceedings{kingma2015adam,
+  title     = {Adam: A Method for Stochastic Optimization},
+  author    = {Kingma, Diederik P. and Ba, Jimmy},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2015}
+}
+@article{pedregosa2011scikit,
+  title   = {Scikit-learn: Machine Learning in {P}ython},
+  author  = {Pedregosa, Fabian and others},
+  journal = {Journal of Machine Learning Research},
+  volume  = {12},
+  pages   = {2825--2830},
+  year    = {2011}
+}
+\end{filecontents*}
+
+\title{Initial Project Report: A Study of Reward Shaping in Reinforcement Learning for Rocket League 1v1 Matches}
+
+\author{
+  \textbf{Robert Teal} \\ \texttt{rft220000@utdallas.edu}
+}
+
+\begin{document}
+
+%% ==================================================================
+%% CS 6375 INITIAL PROJECT REPORT TEMPLATE  (6 pts, 1--2 pages)
+%%   * Due Nov 5, 11:59 PM on Canvas (PDF).
+%%   * Length: 1--2 pages total. Delete members you do not have.
+%%   * Gray italic text is guidance. Put \guidefalse at the top of the
+%%     helpers section (or change \guidetrue above) to remove it.
+%%   * Sections 1--6 below follow the handout checklist in order.
+%%   * You may change your plan after this report; just tell me.
+%% ==================================================================
+
+\maketitle
+
+\section{Question or Hypothesis}
+\guide{State your question in one or two sentences. It should be concrete and answerable with experiments you can run on free compute.}
+
+Under a fixed training budget, does task-directed reward shaping improve the performance of a PPO agent in Rocket League 1v1 matches compared to goal and ball-touch rewards alone?
+
+\section{Data}
+\guide{Which dataset(s)? Give the source (with citation or URL), size, number of classes or target type, class balance, license if relevant, and exactly how you will obtain it. Standard homework datasets (MNIST, Iris, etc.) are only allowed with a substantially different question or setting.}
+
+Training data will come from the \href{https://github.com/zealanL/rocketsim}{RocketSim} environment, which is a Rocket League simulator that allows for the collection of gameplay data. Observations from the environment will contain information about the cars and ball such as position, velocity, orientation, and boost. Actions will be selected from a fixed set of discrete actions, including throttle, steering, jumping, and boosting. Each transition will be recorded as a tuple of (state, action, reward, next state) for use in training.
+
+This is a reinforcement learning problem, so there are no classes. The dataset will be generated by simulating 1v1 matches between agents using different reward functions, including both standard and task-directed reward shaping.
+
+\section{Methods and Baseline}
+\guide{List every method you will compare, including at least one simple baseline (linear model, kNN, \ldots). Say how each will be tuned so the comparison is fair. State if you use pretrained models.}
+\begin{itemize}
+  \item \textbf{Baseline:} Scripted Baseline - A simple controller that steers toward the ball and drives forward.
+  \item \textbf{Method 2:} Simple Reward Baseline - A policy trained using goal and ball-touch rewards only
+  \item \textbf{Method 3:} Task-Directed Reward Shaping - A policy trained using additional shaped rewards that encourage specific behaviors such as maintaining ball control, positioning, and defensive maneuvers.
+\end{itemize}
+
+Both PPO configurations will be evaluated against the same frozen opponents on the same held-out schedule. Each trained policy will play 100 test matches, and results will be compared across all configurations.
+
+\section{Evaluation Plan}
+\guide{Test data stays untouched until final evaluation. Tune on a validation set or with cross-validation, and avoid leakage (fit preprocessing on training data only).}
+\begin{itemize}
+  \item \textbf{Splits:} Training, validation, and test scenarios will use separate random-seeded matches to avoid data leakage. Validation results will be used to guide tuning and checkpoint selection. Final test scenarios will remain unused until all training and tuning is complete.
+  \item \textbf{Metrics:} Primarily the win rate and average goal differential against the frozen baseline opponent will be used. Training reward will be an additional diagnostic.
+  \item \textbf{Seeds / uncertainty:} Each configuration will be trained with three independent seeds. Each seed will be evaluated on multiple test matches to estimate variance in performance.
+\end{itemize}
+
+\section{Scope and Division of Work}
+\guide{Explain how your plan matches your team size (see the scaling table in the handout: number of methods, datasets or settings, analysis depth, and the extra component for teams of three). Then give a rough division of work.}
+
+This is a solo project and largely addresses one question in one setting. The scope is appropriate for a single person, as it involves implementing and training reinforcement learning agents in a simulated environment, evaluating their performance, and analyzing the results.
+
+\section{Risks and Fallback Plan}
+\guide{List the main risks (data access, compute time, a method not training, an unclear label, \ldots) and what you will do if each happens.}
+\begin{itemize}
+  \item \textbf{Risk:} Learning is too slow or my compute is too limited \quad \textbf{Fallback:} Build off of a pre-trained policy
+  \item \textbf{Risk:} The agents exploit the rewards \quad \textbf{Fallback:} Do replay analysis to revise rewards before final testing
+  \item \textbf{Risk:} Sim-to-Game integration problems\quad \textbf{Fallback:} Only compare in RocketSim, treat human matches as optional
+\end{itemize}
+
+\section{Other Notes}
+\paragraph{Prior work}
+
+None, this project is new and will use existing open-source training and simulation libraries with proper attribution.
+
+\paragraph{AI use}
+
+Sol 6.1 assisted in converting my general ideas into specific actionable items that I could write about based on the project handout and this document. It also helped in revising the text.
+
+\guide{If you cite anything, use \texttt{\string\citep\{kingma2015adam\}} and add entries to the bib block at the top of this file. Then uncomment the two bibliography lines below.}
+
+% Uncomment these two lines only if you actually cite something (an empty
+% bibliography will not compile cleanly):
+% \bibliographystyle{plainnat}
+% \bibliography{references}
+
+\end{document}
